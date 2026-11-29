@@ -1,136 +1,142 @@
-# Lorekeeper — Visual Design & UI Specification
+# Lorekeeper — Spesifikasi Desain Visual & Antarmuka
 
-**Version:** 2.1 · **Status:** Active — supersedes v1.0
+**Versi:** 2.2 · **Status:** Aktif — menggantikan v1.0
 **Stack:** React + Vite, Tailwind CSS v4, React Router, React Hook Form, Zod, Lucide.
-**Scope:** visual identity and interface craft. Product behaviour is unchanged.
+**Cakupan:** identitas visual dan keahlian antarmuka. Perilaku produk tidak berubah.
 
-> v1.0 described a dark-olive archive with gold accents and Indonesian copy.
-> v2.0 moved to a paper-and-ink editorial system. **v2.1 keeps the editorial
-> discipline of v2.0 and replaces its atmosphere**: the archive is now a dark
-> fantasy library — obsidian, blood wine, arcane blue, aged parchment — read
-> through modern typography and spacing.
+> v1.0 mendeskripsikan arsip zaitun gelap dengan aksen emas dan teks berbahasa
+> Indonesia. v2.0 beralih ke sistem editorial kertas-dan-tinta. **v2.1
+> mempertahankan disiplin editorial v2.0 dan mengganti atmosfernya**: arsip kini
+> adalah perpustakaan fantasi gelap — obsidian, wine darah, biru arcane, vellum
+> tua — dibaca lewat tipografi dan spasi modern. **v2.2** mengganti keluarga
+> font ke aset lokal (Cinzel, Cormorant Garamond, Inter), menambah tangga tipe
+> bernama, mencatat motif sampul, dan memperbarui struktur Home setelah indeks
+> genre serta panel penutup dihapus.
 
-This document is the source of truth for appearance. Where it disagrees with
-older code, the document wins. Where it disagrees with working behaviour, the
-behaviour wins.
+Dokumen ini adalah sumber kebenaran untuk tampilan. Bila ia berselisih dengan
+kode lama, dokumen yang menang. Bila ia berselisih dengan perilaku yang sudah
+berjalan, perilaku yang menang.
 
 ---
 
-## 1. Product Identity
+## 1. Identitas Produk
 
-Lorekeeper is a creative publishing and worldbuilding platform: serialised
-fiction, structured fictional worlds, and tabletop campaigns in one archive.
+Lorekeeper adalah platform penerbitan kreatif dan pembangunan dunia: fiksi
+berseri, dunia fiktif terstruktur, dan kampanye tabletop dalam satu arsip.
 
-**Every world has a story. Every story has a place.**
+**Setiap dunia punya cerita. Setiap cerita punya tempat.**
 
-### 1.1 The new visual thesis
+### 1.1 Tesis visual
 
 **Dark Medieval Fantasy × Modern Editorial.**
 
-The interface should feel like a reading room in a very old building that has
-been re-catalogued by a contemporary publisher:
+Antarmuka harus terasa seperti ruang baca di gedung yang sangat tua yang baru
+dikatalogkan ulang oleh penerbit kontemporer:
 
-- the light is low and warm, the walls are dark;
-- the type is modern, generous, and legible;
-- the ornament is sparse, hand-placed, and always in service of hierarchy;
-- nothing is decorated that is not first useful.
+- cahayanya rendah dan hangat, dindingnya gelap;
+- tipografinya modern, lapang, dan mudah dibaca;
+- ornamennya jarang, ditempatkan manual, dan selalu melayani hierarki;
+- tidak ada yang dihias bila belum berguna.
 
-It is **not** a medieval website template. No faux wood, no blackletter body
-text, no drop-shadowed serif on every heading, no parchment texture behind
-paragraphs. The medieval reference lives in *material and mood*: ink, vellum,
-brass fittings, wine-dark cloth, blue glass. The modern reference lives in
-*structure*: grid, measure, rhythm, contrast, restraint.
+Ini **bukan** template web abad pertengahan. Tanpa kayu imitasi, tanpa blackletter
+di badan teks, tanpa serif berbayang di setiap judul, tanpa tekstur perkamen di
+belakang paragraf. Referensi abad pertengahan hidup di *material dan suasana*:
+tinta, vellum, fitting kuningan, kain wine gelap, kaca biru. Referensi modern
+hidup di *struktur*: grid, ukuran baris, ritme, kontras, pengekangan.
 
-### 1.2 Four principles
+### 1.2 Empat prinsip
 
-1. **The archive is dark; the reading is lit.**
-   The application is obsidian. Light is a material that gets *spent* on the
-   things that matter: a featured cover, the open chapter, the active entry.
-   A page should have one lit place.
+1. **Arsipnya gelap; bacaannya terang.**
+   Aplikasi ini obsidian. Cahaya adalah material yang *dibelanjakan* untuk hal
+   yang penting: sampul unggulan, bab yang terbuka, entri yang aktif. Satu
+   halaman sebaiknya punya satu titik terang.
 
-2. **Typography is the ornament.**
-   Hierarchy comes from scale, measure, and letterspacing — not from boxes,
-   shadows, or colour. When a section needs weight, the answer is a larger
-   serif or a wider margin, not a card.
+2. **Tipografi adalah ornamen.**
+   Hierarki datang dari skala, ukuran baris, dan letterspacing — bukan dari
+   kotak, bayangan, atau warna. Saat sebuah bagian butuh bobot, jawabannya
+   adalah serif lebih besar atau margin lebih lebar, bukan kartu.
 
-3. **Ornament must be earned.**
-   Rules, ticks, diamonds, folios, and boxed labels appear where they carry
-   meaning (a section break, a canon status, a date). Decorative flourish for
-   its own sake is a defect.
+3. **Ornamen harus layak.**
+   Garis, tick, diamond, folio, dan label kotak muncul di tempat yang membawa
+   makna (pemisah bagian, status kanon, tanggal). Hiasan demi hiasan adalah
+   cacat.
 
-4. **Asymmetry over symmetry, sequence over grid.**
-   Pages read top-to-bottom like a printed spread. A three-column grid of
-   identical cards is the fallback, not the default. Where a composition can
-   be asymmetric — a wide text column beside a narrow marginalia rail, a cover
-   that breaks its container, a caption that hangs left of the plate — it
-   should be.
+4. **Asimetri di atas simetri, urutan di atas grid.**
+   Halaman dibaca dari atas ke bawah seperti spread cetak. Grid tiga kolom
+   berisi kartu identik adalah cadangan, bukan bawaan. Bila komposisi bisa
+   asimetris — kolom teks lebar di samping rail marginalia sempit, sampul yang
+   menembus kontainernya, caption yang menggantung di kiri plat — maka
+   seharusnya begitu.
 
-### 1.3 Anti-patterns
+### 1.3 Anti-pola
 
-Glassmorphism. Decorative gradients as fills. Purple/blue "SaaS" gradients.
-Emoji. Coloured icon sets. KPI tile strips. Super-rounded cards (radius ≥ 12px).
-Heavy textures behind body text. Crimson *and* blue *and* brass competing in one
-view. Ornament density that outruns content density.
+Glassmorphism. Gradien dekoratif sebagai isian. Gradien "SaaS" ungu/biru. Emoji.
+Set ikon berwarna. Strip kotak KPI. Kartu super membulat (radius ≥ 12px).
+Tekstur berat di belakang badan teks. Crimson *dan* biru *dan* kuningan saling
+bersaing dalam satu tampilan. Kepadatan ornamen yang melebihi kepadatan konten.
 
 ---
 
-## 2. Colour
+## 2. Warna
 
-### 2.1 Roles, not decoration
+### 2.1 Peran, bukan dekorasi
 
-Each accent has exactly one job. They are not interchangeable.
+Setiap aksen punya tepat satu tugas. Mereka tidak bisa saling tukar.
 
-| Role | Token | Job |
+| Peran | Token | Tugas |
 |---|---|---|
-| **Crimson** | `crimson` / `crimson-bright` | Action and consequence: primary buttons, the active nav mark, destructive intent, "this is live". |
-| **Arcane blue** | `arcane` / `arcane-bright` | Navigation and reference: links, focus rings, selected states, progress, the reading UI. |
-| **Parchment** | `parchment` / `parchment-dim` | Editorial emphasis: pull quotes, era labels, folios, the featured kicker. Never a fill for a large surface except the wine panel below. |
-| **Brass** | `brass` | Fittings only: hairline ornaments, the diamond tick on a rule, a single boxed label border. Never text, never a button. |
-| **Blood wine** | `wine` | A raised editorial surface — the "lit" panel that holds a featured item or an epigraph. |
+| **Crimson** | `crimson` / `crimson-bright` | Aksi dan konsekuensi: tombol primer, tanda nav aktif, niat destruktif, "ini sudah live". |
+| **Biru arcane** | `arcane` / `arcane-bright` | Navigasi dan referensi: tautan, focus ring, state terpilih, progres, UI bacaan. |
+| **Parchment** | `parchment` / `parchment-dim` | Penekanan editorial: kutipan tarik, label era, folio, kicker unggulan. Tidak pernah jadi isian permukaan besar kecuali panel wine di bawah. |
+| **Kuningan** | `brass` | Hanya fitting: ornamen garis rambut, tick diamond pada aturan, satu border label kotak. Tidak pernah teks, tidak pernah tombol. |
+| **Wine darah** | `wine` | Permukaan editorial terangkat — panel "terang" yang memuat item unggulan atau epigraf. |
 
-Rule of thumb: **one crimson thing, one blue thing, and brass as a garnish per
-screen.** If a view needs a third accent, it needs a better hierarchy instead.
+Aturan praktis: **satu hal crimson, satu hal biru, dan kuningan sebagai
+garnish per layar.** Bila sebuah tampilan butuh aksen ketiga, ia butuh hierarki
+yang lebih baik.
 
-### 2.2 Semantic tokens (dark — default)
+### 2.2 Token semantik (gelap — bawaan)
 
-Contrast ratios measured against `paper` (#111216) unless noted. All body and
-meta text meets WCAG AA (4.5:1); the lowest text token is `ink-faint` at 5.5:1.
+Rasio kontras diukur terhadap `paper` (#111216) kecuali disebut lain. Semua teks
+badan dan meta memenuhi WCAG AA (4.5:1); token teks terendah adalah `ink-faint`
+di 5.5:1.
 
-| Token | Value | Use | Ratio |
+| Token | Nilai | Penggunaan | Rasio |
 |---|---|---|---|
-| `--color-paper` | `#111216` | Page ground (obsidian) | — |
-| `--color-surface` | `#191A20` | Panels, sidebar, sheets | — |
-| `--color-paper-muted` | `#1F2128` | Raised rows, hover, inputs | — |
-| `--color-parchment` | `#24191D` | Blood-wine panel | — |
-| `--color-ink` | `#EDE7DA` | Primary text, headings | 15.2 |
-| `--color-ink-muted` | `#ADA69A` | Secondary text, standfirsts | 7.8 |
-| `--color-ink-faint` | `#918B7F` | Meta, folios, placeholders | 5.5 |
-| `--color-crimson` | `#702D3B` | Primary action fill | 1.9 (fill only) |
-| `--color-crimson-deep` | `#561F2C` | Primary action hover | — |
-| `--color-crimson-bright` | `#CE7178` | Crimson *text*, active mark, live status | 5.6 |
-| `--color-arcane` | `#263B59` | Arcane fill (badge, quiet selected) | — |
-| `--color-arcane-deep` | `#1B2A40` | Arcane hover | — |
-| `--color-arcane-bright` | `#8FA7DC` | Links, focus ring, progress, reader chrome | 7.8 |
-| `--color-brass` | `#B39459` | Ornament, rules, tick marks | 6.5 |
-| `--color-brass-quiet` | `#8A7A5C` | Era labels, muted ornament text | 4.6 |
-| `--color-border` | `#2A2B33` | Hairlines (1px, everywhere) | — |
-| `--color-border-strong` | `#3A3C46` | Divider emphasis, field border | — |
-| `--color-control` | `#5A5C68` | Form control border (3:1 non-text) | — |
-| `--color-positive` | `#8AAE80` | Canon, published, saved | 7.5 |
-| `--color-caution` | `#D2A45E` | Draft, pending | 8.2 |
-| `--color-alert` | `#E08268` | Error, destructive text | 6.7 |
-| `--color-onaccent` | `#F3E9EB` | Text on crimson/arcane fills | 8.0 on crimson |
+| `--color-paper` | `#111216` | Dasar halaman (obsidian) | — |
+| `--color-surface` | `#191A20` | Panel, sidebar, sheet | — |
+| `--color-paper-muted` | `#1F2128` | Baris terangkat, hover, input | — |
+| `--color-parchment` | `#24191D` | Panel wine darah | — |
+| `--color-ink` | `#EDE7DA` | Teks primer, judul | 15.2 |
+| `--color-ink-muted` | `#ADA69A` | Teks sekunder, standfirst | 7.8 |
+| `--color-ink-faint` | `#918B7F` | Meta, folio, placeholder | 5.5 |
+| `--color-crimson` | `#702D3B` | Isian aksi primer | 1.9 (isian saja) |
+| `--color-crimson-deep` | `#561F2C` | Hover aksi primer | — |
+| `--color-crimson-bright` | `#CE7178` | Crimson *teks*, tanda aktif, status live | 5.6 |
+| `--color-arcane` | `#263B59` | Isian arcane (badge, terpilih tenang) | — |
+| `--color-arcane-deep` | `#1B2A40` | Hover arcane | — |
+| `--color-arcane-bright` | `#8FA7DC` | Tautan, focus ring, progres, chrome reader | 7.8 |
+| `--color-brass` | `#B39459` | Ornamen, aturan, tick | 6.5 |
+| `--color-brass-quiet` | `#8A7A5C` | Label era, teks ornamen redup | 4.6 |
+| `--color-border` | `#2A2B33` | Garis rambut (1px, di mana-mana) | — |
+| `--color-border-strong` | `#3A3C46` | Penekanan pemisah, border field | — |
+| `--color-control` | `#5A5C68` | Border kontrol form (3:1 non-teks) | — |
+| `--color-positive` | `#8AAE80` | Kanon, terbit, tersimpan | 7.5 |
+| `--color-caution` | `#D2A45E` | Draft, tertunda | 8.2 |
+| `--color-alert` | `#E08268` | Error, teks destruktif | 6.7 |
+| `--color-onaccent` | `#F3E9EB` | Teks di atas isian crimson/arcane | 8.0 di crimson |
 
-Ivory text on a crimson fill is 8.0:1; on an arcane fill 9.2:1. Never put
-`ink-muted` on an accent fill — it is a fill colour pair, not a text pair.
+Teks gading di atas isian crimson adalah 8.0:1; di atas isian arcane 9.2:1.
+Jangan pernah menaruh `ink-muted` di atas isian aksen — itu pasangan isian,
+bukan pasangan teks.
 
-### 2.3 Parchment theme (reader only)
+### 2.3 Tema parchment (khusus reader)
 
-The immersive reader offers a light "Parchment" theme, because long-form
-reading in the dark is not always what a reader wants. It is a **paper**
-theme, not an inversion: warm vellum, black ink, wine headings.
+Reader immersive menawarkan tema terang "Parchment", karena membaca panjang
+dalam gelap tidak selalu diinginkan pembaca. Ini tema **kertas**, bukan
+inversi: vellum hangat, tinta hitam, judul wine.
 
-| Token | Value |
+| Token | Nilai |
 |---|---|
 | `--color-paper` | `#E8E0CE` |
 | `--color-surface` | `#F1EBDC` |
@@ -143,16 +149,16 @@ theme, not an inversion: warm vellum, black ink, wine headings.
 | `--color-border` | `#C9BFA8` |
 | `--color-border-strong` | `#B0A48A` |
 
-Applied by `[data-theme="parchment"]` on `<html>`; scoped to the reader layout
-and cleaned up on exit.
+Diterapkan lewat `[data-theme="parchment"]` pada `<html>`; dibatasi pada layout
+reader dan dibersihkan saat keluar.
 
-### 2.4 Legacy token aliases
+### 2.4 Alias token lama
 
-v2.0 component code referred to `forest`, `moss`, `cobalt`, `brass-decor`. The
-v2.1 sweep replaced every one of those references in `src/`, so no component
-depends on them any more. They remain defined in `index.css` as inert pointers,
-so a stale snippet or an old branch resolves to the right colour instead of
-rendering transparent:
+Kode komponen v2.0 menyebut `forest`, `moss`, `cobalt`, `brass-decor`.
+Penyisiran v2.1 mengganti semua referensi itu di `src/`, jadi tidak ada
+komponen yang bergantung padanya lagi. Definisi tetap ada di `index.css`
+sebagai penunjuk inert, supaya potongan kode lama atau branch lama tetap
+menghasilkan warna yang benar alih-alih transparan:
 
 ```
 --color-forest        → crimson          (#702D3B)
@@ -164,402 +170,444 @@ rendering transparent:
 --color-brass-decor   → brass            (#B39459)
 ```
 
-New code must use the semantic names in §2.2. Any *fill* that previously paired
-`bg-forest`/`bg-cobalt` with `text-surface` or `text-paper` must pair with
-`text-onaccent` instead — dark-on-dark fails.
+Kode baru wajib memakai nama semantik di §2.2. Setiap *isian* yang dulu
+memasangkan `bg-forest`/`bg-cobalt` dengan `text-surface` atau `text-paper`
+harus memasangkan `text-onaccent` — gelap di atas gelap gagal.
 
-Two colour pairs are deliberately **not** tokenised, because they belong to the
-cover artwork rather than the interface (see §6.5): the vellum plate
-`#D9CFBA` / `#14151A` (11.8:1) and the brass plate `#3A2E20` / `#D8C49A`
-(7.7:1).
-
----
-
-## 3. Typography
-
-**Newsreader** (variable, optical 6–72) for display and long-form reading.
-**Inter** for interface, labels, and metadata. **JetBrains Mono** for folios,
-dates, counts, and archive IDs. No third family.
-
-### 3.1 Scale
-
-| Role | Family | Size / LH | Weight | Tracking |
-|---|---|---|---|---|
-| Display / hero statement | Newsreader | `clamp(2.4rem, 1.4rem + 3.6vw, 4.25rem)` / 1.03 | 400 | −0.03em |
-| Page title | Newsreader | `clamp(1.6rem, 1.2rem + 1.2vw, 2.25rem)` / 1.14 | 400 | −0.02em |
-| Section title | Newsreader | `clamp(1.25rem, 1.05rem + 0.7vw, 1.75rem)` / 1.15 | 400 | −0.015em |
-| Card / entry title | Newsreader | 17px / 1.3 | 400 | −0.01em |
-| Reading body | Newsreader | `clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem)` / 1.75 | 400 | 0 |
-| Body / standfirst | Inter | 14–15px / 1.65 | 400 | 0 |
-| Label (form) | Inter | 12.5px / 1.4 | 500 | 0 |
-| Meta / caption | Inter | 11.5–12.5px / 1.45 | 400 | 0.01em |
-| Overline / nav group | Inter | 10.5px / 1 | 600 | 0.12em, uppercase |
-| Boxed label | Inter | 10.5px / 1 | 600 | 0.09em, uppercase |
-| Folio number | Newsreader | `clamp(1.5rem, 1.2rem + 1vw, 2.125rem)` / 1 | 400 | −0.02em |
-| Archive ID | JetBrains Mono | 11px / 1.4 | 400 | 0.08em |
-
-### 3.2 Rules
-
-- Every heading is `font-serif`. Every control, label, and meta line is
-  `font-sans`. Mono is reserved for numbers that behave like catalogue data.
-- **Weight 400 only** for Newsreader. The v2.0 build used 500/600 for headings;
-  a true text serif at 400 with tight tracking reads more like print and less
-  like a UI. Never synthesise bold.
-- Italic Newsreader is for epigraphs, standfirsts under a title, and
-  marginalia — never for a whole paragraph of interface text.
-- Two grey levels per screen (`ink` + `ink-muted`), plus `ink-faint` for meta.
-  A fourth grey means the hierarchy is unclear.
-- Measure: body copy `max-w-[64ch]`, standfirsts `max-w-[56ch]`, reading column
-  34em, descriptions `max-w-[68ch]`.
+Dua pasangan warna sengaja **tidak** dijadikan token, karena itu milik karya
+sampul, bukan antarmuka (lihat §6.5): plat vellum `#D9CFBA` / `#14151A`
+(11.8:1) dan plat kuningan `#3A2E20` / `#D8C49A` (7.7:1).
 
 ---
 
-## 4. Material & Texture
+## 3. Tipografi
 
-Three materials, used sparingly.
+Tiga keluarga font lokal di `public/fonts/`, semuanya variable:
 
-**Paper grain.** One fixed, full-viewport layer, `pointer-events: none`,
-`mix-blend-mode: screen`, opacity ≈ 0.05, built from a 220px `feTurbulence`
-tile. It sits above surfaces and below dialogs. It should be *felt*, not seen:
-if a screenshot reads as "textured", it is too strong. Disabled under
-`prefers-reduced-transparency` and in print.
+- **Cinzel** (`font-display`) — merek, wordmark, nama universe, aksen editorial.
+- **Cormorant Garamond** (`font-reading`) — judul cerita, bab, badan bacaan, kutipan sastra.
+- **Inter** (`font-ui`) — kontrol, label, metadata, tabel, chrome antarmuka.
 
-**Ink wash.** A single soft radial vignette behind hero compositions
-(`radial-gradient` at 55% 0%, wine at 8% → transparent 60%). One per page,
-never behind body text, never on a card.
+Rentang weight nyata per berkas: Cinzel 400–900, Cormorant 300–700, Inter
+100–900. Tidak ada weight di luar rentang itu yang boleh diminta. Tidak ada
+berkas italic lokal; `<em>` disintesis browser sebagai oblique, dan keluarga
+dipin agar tidak berpindah.
 
-**Brass hairline.** 1px rules in `border` colour, with `brass` used for a 5px
-rotated square tick at the centre of a section break (`rule-ornament`), or for
-the diamond nodes on a timeline. Nothing else is brass.
+### 3.1 Tangga tipe
 
-No background images. No layered photographic textures. No noise inside
-scrollable text regions.
+Tangga ini ada di `src/index.css` sebagai `@utility`. Komponen memilih satu
+rung dan hanya mengatur ukuran; weight, tracking, dan leading datang dari rung,
+sehingga heading tidak bisa melenceng satu berkas demi satu berkas.
+
+| Rung | Keluarga | Weight | Line-height | Tracking | Dipakai untuk |
+|---|---|---|---|---|---|
+| `type-display` | Cinzel | 500 | 1.14 | 0.01em | Masthead pernyataan, wordmark, nama universe, watermark |
+| `type-page` | Cormorant | 500 | 1.08 | −0.012em | Judul halaman publik, judul cerita, judul bab |
+| `type-section` | Cormorant | 500 | 1.18 | −0.008em | Judul section, judul kartu, judul entri |
+| `type-ui-title` | Inter | 600 | 1.2 | −0.012em | H1 halaman workspace, judul form |
+| `type-meta` | Inter | 500 | 1.2 | 0.1em, uppercase | Overline, label kotak, folio, metadata tabel |
+| `type-num` | Inter | 500 | 1.2 | — (tabular-nums) | Counter, jumlah kata, persen, nomor bab |
+
+### 3.2 Aturan
+
+- Setiap heading memakai `font-reading` secara bawaan; komponen yang ingin
+  Cinzel harus memilih `type-display` secara eksplisit.
+- Body bawaan `font-ui` (Inter) dengan `font-optical-sizing: auto` — berkas
+  Inter membawa sumbu `opsz` 14–32.
+- Cormorant berjalan lebih tipis dari serif teks biasa di 400, jadi default
+  weight heading adalah **500**. Jangan menyintesis bold.
+- Cinzel hanya untuk hal pendek: wordmark, nama universe, aksen. Jangan pernah
+  dipakai untuk heading kalimat panjang — ia dekoratif dan lambat dibaca.
+- Dua level abu per layar (`ink` + `ink-muted`), plus `ink-faint` untuk meta.
+  Abu keempat berarti hierarkinya belum jelas.
+- Ukuran baris: badan `max-w-[64ch]`, standfirst `max-w-[56ch]`, kolom bacaan
+  34em, deskripsi `max-w-[68ch]`.
 
 ---
 
-## 5. Layout
+## 4. Material & Tekstur
 
-### 5.1 Three shells
+Tiga material, dipakai hemat.
 
-| Shell | Used by | Shape |
+**Grain kertas.** Satu lapisan tetap selebar viewport, `pointer-events: none`,
+`mix-blend-mode: screen`, opacity ≈ 0.055, dibangun dari tile `feTurbulence`
+220px. Ia berada di atas permukaan dan di bawah dialog. Harus *terasa*, bukan
+terlihat: bila tangkapan layar terbaca sebagai "bertekstur", ia terlalu kuat.
+Dimatikan di bawah `prefers-reduced-transparency` dan saat cetak.
+
+**Ink wash.** Satu vignette radial lembut di belakang komposisi hero. Satu per
+halaman, tidak pernah di belakang badan teks, tidak pernah di kartu. Bloom
+sengaja dibuat lebih besar dari elemennya lalu dipotong `overflow: clip`, dengan
+`mask-image` agar bloom mencapai nol tepat di tepi clip — tanpa jahitan vertikal
+keras.
+
+**Garis rambut kuningan.** Aturan 1px dalam warna `border`, dengan `brass`
+untuk tick persegi 5px yang diputar di tengah pemisah section
+(`rule-ornament`), atau untuk node diamond di timeline. Tidak ada yang lain
+berwarna kuningan.
+
+Tanpa gambar latar. Tanpa tekstur fotografi berlapis. Tanpa noise di dalam
+wilayah teks yang bisa di-scroll.
+
+---
+
+## 5. Tata Letak
+
+### 5.1 Tiga shell
+
+| Shell | Dipakai oleh | Bentuk |
 |---|---|---|
-| **Public** | Home, Discover, Stories, Story detail, Creators, Creator profile, Universe overview | 1280px measure, hairline top bar, no sidebar, editorial full-bleed sections |
-| **Workspace** | Dashboard, Library, Creations, Writing Studio, Worldbuilding, Encyclopedia, Timeline, RPG Studio, Profile, Settings | 248px sidebar (64px rail at tablet), 60px contextual top bar, 1120px measure |
-| **Immersive** | Story reader | No chrome but a 56px floating bar, 760px column, reader settings |
+| **Public** | Home, Discover, Stories, Story detail, Creators, Creator profile, Universe overview | Ukuran 1280px, top bar garis rambut, tanpa sidebar, section editorial full-bleed |
+| **Workspace** | Dashboard, Library, Creations, Writing Studio, Worldbuilding, Encyclopedia, Timeline, RPG Studio, Profile, Settings | Sidebar 248px (rail 64px di tablet), top bar kontekstual 60px, ukuran 1120px |
+| **Immersive** | Story reader | Tanpa chrome kecuali bar mengambang 56px, kolom 760px, pengaturan reader |
 
-Auth uses a fourth, minimal split-screen shell.
+Auth memakai shell keempat, minimal, split-screen.
 
-### 5.2 Vertical rhythm
+### 5.2 Ritme vertikal
 
-Sections are separated by **space and a hairline**, never by a card. Standard
-section padding is 40–64px; a major editorial break (Home, Discover) can use
-96px. Page headers carry `pt-32 pb-24` with a bottom rule.
+Section dipisah oleh **ruang dan garis rambut**, tidak pernah oleh kartu.
+Padding section standar 40–64px; jeda editorial besar (Home, Discover) boleh
+96px. Header halaman memakai `pt-32 pb-24` dengan aturan bawah.
 
-### 5.3 Asymmetry
+### 5.3 Asimetri
 
-Where a page has a primary column and a secondary rail, the ratio is
-`1fr / 260–320px` with a 48–64px gap, and the rail starts *below* the first
-paragraph, not at the top of the page. Cover plates may overhang their grid
-cell by 8–16px. Captions may hang to the left of the thing they describe.
-Symmetry is the default only for a centred editorial statement.
+Bila sebuah halaman punya kolom primer dan rail sekunder, rasionya
+`1fr / 260–320px` dengan jarak 48–64px, dan rail mulai *di bawah* paragraf
+pertama, bukan di puncak halaman. Plat sampul boleh menembus sel grid-nya
+8–16px. Caption boleh menggantung di kiri objek yang dijelaskannya. Simetri
+hanya bawaan untuk pernyataan editorial yang di tengah.
 
-### 5.4 Radius, borders, shadow
+### 5.4 Radius, border, bayangan
 
-Radius 2px (inputs, buttons, plates) to 4px (sheets, dialogs). Never more.
-Borders are always 1px. Shadows exist only for things that float — dialogs,
-dropdowns, the pulled cover — and are deep and soft, never a glow.
+Radius 2px (input, tombol, plat) sampai 4px (sheet, dialog). Tidak pernah lebih.
+Border selalu 1px. Bayangan hanya untuk yang mengambang — dialog, dropdown,
+sampul yang ditarik — dan selalu dalam dan lembut, tidak pernah glow.
 
 ---
 
-## 6. Components
+## 6. Komponen
 
-All primitives live in `src/components/ui`; composed archive components in
+Semua primitif di `src/components/ui`; komponen arsip tersusun di
 `src/components/shared`.
 
 ### 6.1 Button
 
-Heights 32 / 40 / 48 (44 on mobile for touch). Radius 3px. Inter 500.
+Tinggi 32 / 40 / 48 (44 di mobile untuk sentuh). Radius 3px. Inter 500.
 
-| Variant | Appearance |
+| Varian | Tampilan |
 |---|---|
-| `primary` | Crimson fill, `onaccent` text. Hover `crimson-deep`. |
-| `outline` | 1px `ink` border, transparent, `ink` text. Hover: ink fill, paper text. |
-| `quiet` | 1px `border-strong`, `surface` fill. Hover border `ink`. |
-| `ghost` | Transparent, `ink-muted`. Hover `paper-muted` + `ink`. |
-| `accent` | 1px arcane border, arcane-bright text. Hover arcane fill + onaccent. |
-| `destructive` | 1px alert border, alert text. Hover alert fill + paper text. |
+| `primary` | Isian crimson, teks `onaccent`. Hover `crimson-deep`. |
+| `outline` | Border 1px `ink`, transparan, teks `ink`. Hover: isian ink, teks paper. |
+| `quiet` | Border 1px `border-strong`, isian `surface`. Hover border `ink`. |
+| `ghost` | Transparan, `ink-muted`. Hover `paper-muted` + `ink`. |
+| `accent` | Border arcane 1px, teks arcane-bright. Hover isian arcane + onaccent. |
+| `destructive` | Border alert 1px, teks alert. Hover isian alert + teks paper. |
 
-Press: `scale(0.985)` over 120ms. Focus: 2px arcane ring, 2px offset.
+Tekan: `scale(0.985)` selama 120ms. Fokus: ring arcane 2px, offset 2px.
 
-### 6.2 Boxed label (`.label-box`)
+### 6.2 Label kotak (`.label-box`)
 
-The signature archival motif, inherited from the v2.0 print system: 21px tall,
-1px `currentColor` border, 8px side padding, Inter 600 / 10.5px / 0.09em
-uppercase. Used for genre stamps, canon status, visibility, folio tags, and
-breadcrumb terminals. It replaces pills everywhere.
+Motif arsip khas, warisan sistem cetak v2.0: tinggi 21px, border 1px
+`currentColor`, padding samping 8px, Inter 600 / 10.5px / 0.09em uppercase.
+Dipakai untuk cap genre, status kanon, visibilitas, tag folio, dan terminal
+breadcrumb. Ini menggantikan pill di mana-mana.
 
 ### 6.3 Field
 
-Label 12.5px `ink` → 6px → control → 4px → hint/error. Control: `surface` fill,
-1px `control` border, 40px tall, 3px radius. Focus: arcane border + 1px arcane
-ring. Error: alert border + alert 12px message with `role="alert"`, wired with
-`aria-describedby`. Composite fields (toolbar + textarea) build their own label
-instead of using `Field`, which clones a single child.
+Label 12.5px `ink` → 6px → kontrol → 4px → hint/error. Kontrol: isian `surface`,
+border 1px `control`, tinggi 40px, radius 3px. Fokus: border arcane + ring
+arcane 1px. Error: border alert + pesan alert 12px dengan `role="alert"`,
+diikat lewat `aria-describedby`. Field komposit (toolbar + textarea) membangun
+labelnya sendiri, karena `Field` meng-clone satu child.
 
 ### 6.4 Card
 
-A hairline-framed `surface` sheet, 4px radius, no shadow, 20–24px padding.
-Variants: `static`, `frame` (border only), `plain`, `sunken`, `ink`, `dashed`.
-A card is used when an object genuinely needs a boundary (a form, a dialog, a
-cover plate). Lists of stories, entries, and worlds are **ruled rows**, not
-cards.
+Sheet `surface` berbingkai garis rambut, radius 4px, tanpa bayangan, padding
+20–24px. Varian: `static`, `frame` (border saja), `plain`, `sunken`, `ink`,
+`dashed`. Kartu dipakai saat objek benar-benar butuh batas (form, dialog, plat
+sampul). Daftar cerita, entri, dan dunia adalah **baris bergaris**, bukan kartu.
 
 ### 6.5 Story cover
 
-There is no cover art in this build, so the cover is *composed* as a dark
-fantasy jacket: a tone plate (wine / arcane / obsidian / brass-quiet / moss),
-a survey-rule grid, the title in Newsreader, the author in micro-caps, a genre
-stamp, and a catalogue number. Five tones, each with its own text colour, all
-AA-checked. Covers lift 4px on hover; nothing else moves.
+Tidak ada cover art berupa gambar. Sampul *dikomposisi* sebagai jaket fantasi
+gelap: plat tone (wine / arcane / obsidian / brass-quiet / moss), grid aturan
+survei, judul Cormorant, penulis dalam micro-caps, cap genre, dan nomor katalog.
+Lima tone, masing-masing dengan warna teksnya sendiri, semua AA-checked.
+
+**Motif kontur kartografi.** Digambar sebagai SVG dari hash `story.id`, jadi
+buku yang sama selalu mendapat plat yang sama, tanpa aset dan tanpa permintaan
+jaringan. Tiga device dipilih dari genre:
+
+- **Topografi** — kontur bersarang di sekitar 1–2 puncak (fantasi, historis)
+- **Orbit** — cincin konsentris rapi dengan crosshair (fiksi ilmiah)
+- **Grid** — persegi bersarang, kota dilihat dari atas (urban fantasy)
+
+Garis 0.5px, `vectorEffect="non-scaling-stroke"` sehingga tetap 0.5px di spine
+24px maupun sampul 420px. Alpha 0.13–0.18 per tone, diwarisi dari `currentColor`
+plat sehingga tidak pernah bersaing dengan judul.
+
+Sampul naik 4px saat hover; tidak ada yang lain bergerak.
 
 ### 6.6 Universe plate
 
-16:9 cartographic plate: tone field, two vertical survey rules, one horizontal,
-oversized initials in Newsreader at 20% opacity, genre stamp top-left, private
-lock top-right. The plate is the visual identity of a world, so it is drawn,
-not boxed.
+Plat kartografi 16:9: medan tone, dua aturan survei vertikal, satu horizontal,
+inisial besar Cormorant di opacity 20%, cap genre kiri atas, kunci privat kanan
+atas. Plat adalah identitas visual sebuah dunia, jadi ia digambar, bukan dikotaki.
 
 ### 6.7 Dialog
 
-Radix dialog. Veil `ink/55` (dark, not black). Sheet: `surface`, 1px
-`border-strong`, 4px radius, 24px padding, deep shadow. Enters with a clip
-reveal from the top edge plus 4px rise over 220ms; exits over 160ms. Title in
-Newsreader 22px; description 13.5px muted.
+Radix dialog. Veil `ink/55` (gelap, bukan hitam). Sheet: `surface`, border 1px
+`border-strong`, radius 4px, padding 24px, bayangan dalam. Masuk dengan clip
+reveal dari tepi atas plus kenaikan 4px selama 220ms; keluar 160ms. Judul
+Cormorant 22px; deskripsi 13.5px muted.
 
 ### 6.8 Tabs & segmented control
 
-Underline tabs: 13px/500, active `ink` with a 2px ink rule that scales from the
-left over 150ms. Segmented control: joined boxes, 1px `border-strong`, active
-segment `ink` fill with `paper` text (a paper chip — the one place a light fill
-is correct on the dark ground). On mobile the control goes full-width with
-equal segments.
+Tab garis bawah: 13px/500, aktif `ink` dengan aturan ink 2px yang membesar dari
+kiri selama 150ms. Segmented control: kotak bergabung, border 1px
+`border-strong`, segmen aktif isian `ink` dengan teks `paper` (chip kertas —
+satu-satunya tempat isian terang benar di ground gelap). Di mobile kontrol
+jadi selebar penuh dengan segmen sama.
 
 ### 6.9 Dropdown
 
-Trigger render-prop + conditional panel. Panel `surface`, 1px `border-strong`,
-3px radius, min 210px, deep shadow, clip-reveal over 180ms. Rows 32px (44 on
-mobile), `ink-muted` → `ink` on hover. Destructive rows in alert. Closes on
-outside pointer-down, Escape, and selection. Items may be links (`to`) so
-middle-click and keyboard work.
+Trigger render-prop + panel kondisional. Panel `surface`, border 1px
+`border-strong`, radius 3px, min 210px, bayangan dalam, clip reveal 180ms.
+Baris 32px (44 di mobile), `ink-muted` → `ink` saat hover. Baris destruktif
+dalam alert. Menutup saat pointer-down di luar, Escape, dan pemilihan. Item
+boleh berupa tautan (`to`) agar middle-click dan keyboard bekerja.
 
 ### 6.10 Skeleton, empty, error, loading
 
-- **Skeleton**: `paper-muted` blocks, 2px radius, 1.6s shimmer at 0.55–1.0
-  opacity. Never a spinner for content; the only spinner is a 16px one inside a
-  submitting button.
-- **EmptyState**: a quiet printed notice between two rules, optional icon and
-  CTA. Not a dashed box.
-- **ErrorState**: a 2px alert rule in the left margin, alert-tinted wash, serif
-  title, retry action.
-- **LoadingState**: variants `covers`, `rows`, `stats`, `prose`.
+- **Skeleton**: blok `paper-muted`, radius 2px, shimmer 1.6s pada opacity
+  0.55–1.0. Tidak pernah spinner untuk konten; satu-satunya spinner adalah
+  16px di dalam tombol yang sedang submit.
+- **EmptyState**: pemberitahuan tercetak yang tenang di antara dua aturan,
+  ikon dan CTA opsional. Bukan kotak putus-putus.
+- **ErrorState**: aturan alert 2px di margin kiri, wash bernuansa alert, judul
+  serif, aksi retry.
+- **LoadingState**: varian `covers`, `rows`, `stats`, `prose`.
 
 ---
 
-## 7. Page Direction
+## 7. Arah Halaman
 
-### 7.1 Public Home — *preserved structure*
+### 7.1 Public Home
 
-The Home page composition is **kept**: editorial masthead → featured cover
-shelf → recently published → genre index → creators → universes → closing
-statement. Only the skin changes.
+> **Perubahan v2.2.** Indeks genre dan panel penutup "About the archive"
+> **sudah dihapus**. Genre hanya ada di Discover, yang punya filter lengkap dan
+> bisa di-deep-link; tagline penutup sudah dibawa footer global. Struktur yang
+> berlaku sekarang:
 
-- Masthead: overline in brass, display statement at 56–68px, standfirst, a meta
-  row of counts, two actions.
-- Cover shelf: the existing interaction (drag, arrows, keyboard, caption
-  mask-slide) is unchanged. Visuals only: covers cast deeper shadows, the shelf
-  sits on a faint ink wash, the caption rule is brass.
-- Genre index: a four-column ruled index with mono counts.
-- Closing statement: wine panel, 3-part grid, no borders.
+```
+EditorialHeader           masthead + meta hitungan + dua aksi
+BookShelf                 rak buku (semua cerita terbit)
+Recently published        kartu sampul, maksimal 10
+Creators worth following  tiga kreator
+Fictional universes       tiga universe
+Footer global             tagline + nav + copyright
+```
+
+- Masthead: overline kuningan, pernyataan `type-page` 56–68px, standfirst,
+  baris meta berisi hitungan, dua aksi.
+- Rak sampul: interaksi (drag, panah, keyboard, caption mask-slide)
+  dipertahankan, ditambah momentum spring dan tilt mengikuti kursor.
+- Baris kreator dan universe bergaris; tanpa kartu.
 
 ### 7.2 Discover
 
-Editorial header centred, then the featured band (cover plate 220px beside a
-kicker, title, standfirst, meta, two actions), then toolbar, then the grid.
-The featured band is the page's single lit place — it gets the ink wash.
+Header editorial di tengah, lalu band unggulan (plat sampul 220px di samping
+kicker, judul, standfirst, meta, dua aksi), lalu toolbar, lalu grid. Band
+unggulan adalah satu-satunya titik terang halaman — ia mendapat ink wash.
+
+Segmented control `Stories / Creators / Worlds` membuat satu halaman bisa
+menampilkan tiga jenis entitas. Search, filter genre, dan sort hanya muncul di
+mode Stories.
 
 ### 7.3 Stories / Creators
 
-Index pages: header, toolbar, then content. Stories use a 5-up cover grid at
-desktop; creators use a two-column typographic list (initials plate, name,
-handle, bio, counts) with hairline dividers, not cards.
+Halaman indeks: header, toolbar, lalu konten. Stories memakai grid sampul 5-up
+di desktop; creators memakai daftar tipografis dua kolom (plat inisial, nama,
+handle, bio, hitungan) dengan pemisah garis rambut, bukan kartu.
+
+Stories mendukung deep-link `?genre=`, jadi URL bisa dibagikan per genre.
 
 ### 7.4 Story detail
 
-Asymmetric masthead: 300px cover plate left, editorial column right (stamps,
-title at display size, synopsis, byline, actions, a 4-item folio row). Then a
-two-column body: chapter list (`1fr`) and a marginalia rail (280px) for author,
-universe, tags. Chapters are ruled rows with mono folio numbers.
+Masthead asimetris: plat sampul 300px di kiri, kolom editorial di kanan (cap,
+judul ukuran display, sinopsis, byline, aksi, baris folio 4 item). Lalu badan
+dua kolom: daftar bab (`1fr`) dan rail marginalia (280px) untuk penulis,
+universe, tag. Bab adalah baris bergaris dengan nomor folio.
 
 ### 7.5 Story reader
 
-Immersive. 760px column, Newsreader at 19px/1.75, drop cap in brass on the first
-paragraph, a 1px arcane progress rule pinned to the top. Chrome hides on
-scroll-down. Reader settings: theme (Obsidian / Parchment) and type size
-85–130%. This is the one place the light theme exists.
+Immersive. Kolom 760px, Cormorant `clamp(1.25rem, 1.1rem + 0.55vw, 1.4375rem)`
+dengan line-height 1.8, drop cap kuningan di paragraf pertama, aturan progres
+arcane 1px dipin di atas. Chrome menyembunyikan diri saat scroll ke bawah.
+Pengaturan reader: tema (Obsidian / Parchment) dan ukuran tipe 85–130%. Ini
+satu-satunya tempat tema terang ada.
 
 ### 7.6 Library
 
-Three ruled sections: continue reading (with a 1px progress rule under each
-row), bookmarked, following. Each has an overline, a count, and a hairline.
+Tiga section bergaris: lanjut membaca (dengan aturan progres 1px di bawah tiap
+baris), ditandai, diikuti. Masing-masing punya overline, hitungan, dan garis
+rambut.
 
 ### 7.7 Creations / Writing Studio
 
-Workspace editorial: folio stat row, drafts as ruled rows with status stamps,
-published as compact rows, universes and campaigns as two columns. The primary
-action is always "New Story" in the header.
+Workspace editorial: baris stat folio, draft sebagai baris bergaris dengan cap
+status, terbit sebagai baris ringkas, universe dan kampanye sebagai dua kolom.
+Aksi primer selalu "New Story" di header.
 
-### 7.8 Story & chapter editors
+### 7.8 Story & chapter editor
 
-620–760px column. Metadata form in a `surface` sheet; chapter list in a rail.
-The chapter editor is a distraction-free writing surface: a toolbar strip
-(bold, italic, quote, scene break, live word count) above a serif textarea,
-with a save-state line in the footer. No chrome inside the writing area.
+Kolom 620–760px. Form metadata dalam sheet `surface`; daftar bab di rail.
+Chapter editor adalah permukaan menulis bebas gangguan: strip toolbar (bold,
+italic, quote, scene break, jumlah kata live) di atas textarea Cormorant,
+dengan baris status simpan di footer. Tanpa chrome di dalam area menulis.
 
 ### 7.9 Worldbuilding
 
-Index: ruled rows with plate initials, genre stamp, counts. World detail:
-cover plate strip (240px), folio stats, three quick-nav doors, latest entries,
-timeline highlights, linked stories, campaigns.
+Indeks: baris bergaris dengan inisial plat, cap genre, hitungan. World detail:
+strip plat sampul (240px), stat folio, tiga pintu navigasi cepat, entri terbaru,
+sorotan timeline, cerita tertaut, kampanye.
 
 ### 7.10 Encyclopedia
 
-Header with view toggle (grid / list) and "New Entry". Toolbar + canon tabs
-with counts. Grid view: entries as index cards — category overline, serif
-title, two-line summary, canon stamp, edited date. List view: a ruled table
-with mono dates. Detail opens in a dialog with the full entry and an "Open in
-editor" action.
+Header dengan toggle tampilan (grid / list) dan "New Entry". Toolbar + tab kanon
+dengan hitungan. Tampilan grid: entri sebagai kartu indeks — overline kategori,
+judul serif, ringkasan dua baris, cap kanon, tanggal diedit. Tampilan list:
+tabel bergaris dengan tanggal tabular. Detail terbuka dalam dialog dengan entri
+penuh dan aksi "Open in editor".
 
 ### 7.11 Lore editor
 
-760px column: title, category + canon, summary with counter, then a long-form
-body with a markdown-lite toolbar, then tag chips. Footer carries save state
-and the markdown-lite note.
+Kolom 760px: judul, kategori + kanon, ringkasan dengan counter, lalu badan
+panjang dengan toolbar markdown-lite, lalu chip tag. Footer membawa status
+simpan dan catatan markdown-lite.
 
 ### 7.12 Timeline
 
-Editorial vertical chronology: era names as section dividers (rule + brass
-overline), a 1px rule down the left with 8px diamond nodes — brass for canon,
-hollow for legend, moss for draft. Dates in mono above each title. New events
-via dialog.
+Kronologi vertikal editorial: nama era sebagai pemisah section (aturan +
+overline kuningan), aturan 1px ke bawah di kiri dengan node diamond 8px —
+kuningan untuk kanon, kosong untuk legenda, moss untuk draft. Tanggal dalam
+tabular di atas tiap judul. Event baru lewat dialog.
 
 ### 7.13 RPG Studio
 
-Campaign index rail (260px) beside the selected campaign: stamp row, title,
-premise, italic setting line, quest board, cast, session log. Reads like a
-game master's notebook — ruled lists, mono session numbers, no cards.
+Rail indeks kampanye (260px) di samping kampanye terpilih: baris cap, judul,
+premis, baris setting italic, papan quest, cast, log sesi. Terbaca seperti buku
+catatan game master — daftar bergaris, nomor sesi tabular, tanpa kartu.
 
 ### 7.14 Auth
 
-Split screen: left panel is a wine-dark masthead with a rule grid, an overline,
-a display statement, a standfirst, and an epigraph with a brass rule; right
-panel is the form, set as a title page (overline → serif title → standfirst →
-form → hairline → secondary link). No card. Panel hidden below `lg`.
+Split screen: panel kiri adalah masthead wine gelap dengan grid aturan,
+overline, pernyataan Cinzel, standfirst, dan epigraf dengan aturan kuningan;
+panel kanan adalah form, disusun sebagai halaman judul (overline → judul
+`type-ui-title` → standfirst → form → garis rambut → tautan sekunder). Tanpa
+kartu. Panel disembunyikan di bawah `lg`.
 
 ### 7.15 Profile & Settings
 
-Profile: initials plate + name, form in a 520px column, archive counts in a
-marginalia rail. Settings: sectioned ruled rows (reading & motion, archive,
-account) with a destructive "Reset to seed".
+Profile: plat inisial + nama, form di kolom 520px, hitungan arsip di rail
+marginalia. Settings: baris bergaris bersection (membaca & gerak, arsip,
+akun) dengan "Reset to seed" yang destruktif.
 
 ---
 
-## 8. Motion
+## 8. Gerak (Motion)
 
-**Direction: balanced.** Motion explains a state change; it never performs.
+**Arah: seimbang.** Gerak menjelaskan perubahan state; ia tidak pernah
+berperforma.
 
-| Interaction | Duration | Easing |
+| Interaksi | Durasi | Easing |
 |---|---|---|
-| Hover / focus colour | 120–160ms | `--ease-editorial` |
-| Button press | 100–140ms | `--ease-editorial` |
-| Dropdown open | 180ms | clip reveal |
-| Dialog in / out | 220 / 160ms | clip + 4px rise |
-| Card / cover lift | 240ms | `--ease-editorial` |
+| Hover / fokus warna | 120–160ms | `--ease-editorial` |
+| Tekan tombol | 100–140ms | `--ease-editorial` |
+| Dropdown buka | 180ms | clip reveal |
+| Dialog masuk / keluar | 220 / 160ms | clip + naik 4px |
+| Angkat kartu / sampul | 240ms | `--ease-editorial` |
 | Caption mask slide | 620ms | `--ease-editorial` |
-| Page entrance | 340ms | clip reveal on the content column |
+| Masuk halaman | 340ms | clip reveal di kolom konten |
+| Sheet buka (quick-look) | 1150ms | `cubic-bezier(0.42, 0, 0.24, 1)` |
+| Sheet tutup | 680ms | `cubic-bezier(0.76, 0, 0.18, 1)` |
 
-Signature motions, inherited and kept:
+Gerak khas, diwarisi dan dijaga:
 
-- **Mask slide.** Text that changes in place (shelf caption, page headers on
-  route change) slides out of an overflow mask rather than fading. No opacity
-  fades for content reveals.
-- **Clip reveal.** Page content and dialogs reveal by `clip-path`, so the
-  page appears to be *set* rather than faded in.
-- **Cover lift.** A story or universe plate rises 4px and deepens its shadow on
-  hover. One transform, no loop.
+- **Mask slide.** Teks yang berubah di tempat (caption rak, header halaman saat
+  ganti route) meluncur keluar dari mask overflow, bukan fade. Tidak ada opacity
+  fade untuk reveal konten.
+- **Clip reveal.** Konten halaman dan dialog reveal lewat `clip-path`, sehingga
+  halaman terasa *disusun*, bukan dipudarkan.
+- **Cover lift.** Plat cerita atau universe naik 4px dan bayangannya mendalam
+  saat hover. Satu transform, tanpa loop.
+- **Rak buku.** Posisi adalah spring teredam (stiffness 26, critical damping,
+  sub-step 1/120s) yang membawa momentum wheel melewati tick terakhir. Buku
+  yang menghadap kamera miring mengikuti kursor (`rotateY ±6°`, `rotateX ±4°`),
+  diskalakan oleh derajat putaran agar spine di sebelahnya tetap tegak.
 
-No continuous animation. No parallax. No 3D book system in this version — the
-cover shelf keeps its current interaction; only its styling changes.
+Tidak ada animasi kontinu. Tidak ada parallax. Tidak ada sistem buku 3D.
 
-Reduced motion: all durations collapse to 0.01ms, the shelf snaps, and the
-grain layer is dropped. The preference is read from the OS and can be forced in
-Settings.
+Reduced motion: semua durasi runtuh ke 0.01ms, rak snap, layer grain dibuang.
+Preferensi dibaca dari OS dan bisa dipaksa di Settings.
 
 ---
 
-## 9. Responsive
+## 9. Responsif
 
 | Breakpoint | Shell |
 |---|---|
-| ≥ 1280 | Full sidebar 248px, 1120–1280px measure, 3–5 column grids |
-| 1024–1279 | Full sidebar, 2–4 columns |
-| 768–1023 | Sidebar collapses to a 64px icon rail (labels hidden, `title` + `aria-label` retained); public grids 2–3 columns |
-| < 768 | Sidebar becomes a drawer (248px, ink veil, closes on navigate / Escape / veil); grids 1–2 columns; stat rows become horizontal scroll rails; toolbars stack |
+| ≥ 1280 | Sidebar penuh 248px, ukuran 1120–1280px, grid 3–5 kolom |
+| 1024–1279 | Sidebar penuh, 2–4 kolom |
+| 768–1023 | Sidebar mengecil jadi rail ikon 64px (label disembunyikan, `title` + `aria-label` dipertahankan); grid publik 2–3 kolom |
+| < 768 | Sidebar jadi drawer (248px, veil ink, menutup saat navigasi / Escape / veil); grid 1–2 kolom; baris stat jadi rail scroll horizontal; toolbar menumpuk |
 
-Requirements: no horizontal overflow at any width; 44px minimum touch target on
-mobile for nav items, buttons, and form controls; reading column never exceeds
-its measure; timelines keep their rule and nodes on the left; cover plates keep
-a 2:3 or 16:9 ratio at every size.
-
----
-
-## 10. Accessibility
-
-- Semantic landmarks (`header`, `nav`, `main`, `aside`, `footer`) and one `h1`
-  per page; headings never skip levels. A component that renders artwork must
-  not emit a heading.
-- Every interactive element is a real `button` or `a`. Every control has a
-  label; icon-only controls have `aria-label`.
-- Visible focus on everything: 2px arcane outline, 2px offset, as a global
-  default. Components that draw their own ring opt out explicitly.
-- Contrast: body and meta ≥ 4.5:1, large display text ≥ 3:1, non-text UI
-  (borders, focus, controls) ≥ 3:1. Accent fills pair only with `onaccent`.
-- Live regions: shelf caption, filter result counts, save state, form errors.
-- `prefers-reduced-motion` honoured globally; a Settings toggle forces it.
-- A "Skip to content" link precedes the header in every shell.
+Persyaratan: tanpa overflow horizontal di lebar mana pun; target sentuh
+minimum 44px di mobile untuk item nav, tombol, dan kontrol form; kolom bacaan
+tidak pernah melebihi ukurannya; timeline mempertahankan aturan dan node di
+kiri; plat sampul mempertahankan rasio 2:3 atau 16:9 di setiap ukuran.
 
 ---
 
-## 11. Token → File Map
+## 10. Aksesibilitas
 
-| Concern | File |
+- Landmark semantik (`header`, `nav`, `main`, `aside`, `footer`) dan satu `h1`
+  per halaman; heading tidak pernah melompati level. Komponen yang menggambar
+  artwork tidak boleh memancarkan heading.
+- Setiap elemen interaktif adalah `button` atau `a` sungguhan. Setiap kontrol
+  punya label; kontrol ikon-saja punya `aria-label`.
+- Fokus terlihat di semua hal: outline arcane 2px, offset 2px, sebagai bawaan
+  global. Komponen yang menggambar ring sendiri keluar secara eksplisit.
+- Kontras: badan dan meta ≥ 4.5:1, teks display besar ≥ 3:1, UI non-teks
+  (border, fokus, kontrol) ≥ 3:1. Isian aksen hanya berpasangan dengan `onaccent`.
+- Live region: caption rak, hitungan hasil filter, status simpan, error form.
+- `prefers-reduced-motion` dihormati secara global; toggle di Settings bisa
+  memaksanya.
+- Tautan "Skip to content" mendahului header di setiap shell.
+
+---
+
+## 11. Peta Token → File
+
+| Urusan | File |
 |---|---|
-| Palette, type, radius, motion, texture, reduced motion | `src/index.css` |
+| Palet, tipe, radius, gerak, tekstur, reduced motion | `src/index.css` |
 | Button, badge, card, input, dialog, tabs, dropdown, field, skeleton | `src/components/ui/*` |
-| Cover, plate, shelf, headers, stat rows, toolbars, states | `src/components/shared/*` |
-| Public / workspace / immersive / auth shells | `src/layouts/*` |
-| Page compositions | `src/pages/*` |
-| Mock data and persistence | `src/services/mock-api.js` |
+| Cover, plat, rak, header, baris stat, toolbar, state | `src/components/shared/*` |
+| Shell publik / workspace / immersive / auth | `src/layouts/*` |
+| Komposisi halaman | `src/pages/*` |
+| Data mock dan persistensi | `src/services/mock-api.js` |
 
 ---
 
-## 12. Quality Checklist
+## 12. Checklist Kualitas
 
-Before a page is considered done:
+Sebelum sebuah halaman dianggap selesai:
 
-- One `h1`, one lit place, one crimson action, brass only as a garnish.
-- Type hierarchy readable with colour removed.
-- No card where a rule would do.
-- Every interactive element reachable by keyboard with a visible focus ring.
-- No horizontal overflow at 390 / 900 / 1440.
-- Loading uses skeletons; empty and error states are written, not defaulted.
-- Copy is English, specific, and free of filler.
+- Satu `h1`, satu titik terang, satu aksi crimson, kuningan hanya garnish.
+- Hierarki tipe tetap terbaca bila warnanya dihapus.
+- Tidak ada kartu di tempat yang cukup aturan.
+- Setiap elemen interaktif terjangkau keyboard dengan focus ring terlihat.
+- Tanpa overflow horizontal di 390 / 900 / 1440.
+- Loading memakai skeleton; state kosong dan error ditulis, bukan default.
+- Copy berbahasa Inggris, spesifik, tanpa pengisi.
