@@ -4,6 +4,7 @@ import { BrowserRouter, Navigate, Route, Routes, useParams } from "react-router"
 import { PublicLayout } from "@/layouts/public-layout";
 import { WorkspaceLayout } from "@/layouts/workspace-layout";
 import { ImmersiveLayout } from "@/layouts/immersive-layout";
+import { EditorLayout } from "@/layouts/editor-layout";
 import { AuthLayout } from "@/layouts/auth-layout";
 import { ProtectedRoute } from "./protected-route";
 import { RouteFallback } from "./route-fallback";
@@ -120,10 +121,6 @@ export function AppRoutes() {
               <Route path="/studio/writing" element={<WritingStudioPage />} />
               <Route path="/studio/writing/new" element={<StoryEditorPage />} />
               <Route path="/studio/writing/:storyId" element={<StoryEditorPage />} />
-              <Route
-                path="/studio/writing/:storyId/chapter/:chapterId"
-                element={<ChapterEditorPage />}
-              />
 
               <Route path="/studio/worlds" element={<WorldsPage />} />
               <Route path="/studio/worlds/new" element={<CreateUniversePage />} />
@@ -136,6 +133,15 @@ export function AppRoutes() {
               <Route path="/studio/campaigns" element={<CampaignsPage />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/settings" element={<SettingsPage />} />
+            </Route>
+
+            {/* Writing surfaces get the editor shell: no sidebar, no page
+                header, the document starts at the top of the viewport. */}
+            <Route element={<EditorLayout />}>
+              <Route
+                path="/studio/writing/:storyId/chapter/:chapterId"
+                element={<ChapterEditorPage />}
+              />
             </Route>
           </Route>
 

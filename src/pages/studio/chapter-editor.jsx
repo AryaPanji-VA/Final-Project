@@ -1,26 +1,36 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router";
-import { Bold, Italic, LoaderCircle, Quote, Minus } from "lucide-react";
+import { Link, useNavigate, useOutletContext, useParams } from "react-router";
+import {
+  Bold,
+  ChevronDown,
+  Italic,
+  LoaderCircle,
+  Minus,
+  Quote,
+  Save,
+  ShieldCheck,
+} from "lucide-react";
 
 import { chapterService, storyService } from "@/services/mock-api";
-import { PageHeader } from "@/components/shared/page-header";
 import { LoadingState } from "@/components/shared/loading-state";
 import { ErrorState } from "@/components/shared/error-state";
 import { Button } from "@/components/ui/button";
-import { Input, Select } from "@/components/ui/input";
-import { Field } from "@/components/ui/field";
-import { Overline } from "@/components/ui/card";
 
 /**
- * ChapterEditorPage — the writing surface (§9.5).
+ * ChapterEditorPage — the writing surface (§7.8).
  *
- * A 760px serif textarea with a minimal markdown-lite toolbar. The toolbar
- * wraps the current selection; nothing is lost on submit. Word count is
- * derived live from the text, not stored.
+ * Rendered inside EditorLayout, so the page owns no header and no card: the
+ * title is the first line of the document and the body is the rest of it.
+ * Everything that used to sit above the canvas (back link, overline, story
+ * name, status, save actions, toolbar, word count) now lives in the layout's
+ * two bars, published upward through `setChrome`.
+ *
+ * Word count is derived live from the text, never stored.
  */
 export function ChapterEditorPage() {
   const { storyId, chapterId } = useParams();
   const navigate = useNavigate();
+  const { setChrome } = useOutletContext();
 
   const [story, setStory] = useState(null);
   const [chapter, setChapter] = useState(null);
@@ -67,6 +77,7 @@ export function ChapterEditorPage() {
   }, [storyId, chapterId]);
 
   const words = content.split(/\s+/).filter(Boolean).length;
+  const index = chapter ? String(chapter.index).padStart(2, "0") : "00";
 
   function wrap(marker) {
     const textarea = textareaRef.current;
@@ -139,6 +150,113 @@ export function ChapterEditorPage() {
     }
   }
 
+  /**
+   * Handlers are read through a ref so the chrome effect below can depend on
+   * primitives only. `save` closes over `content`, so it is a new function on
+   * every keystroke; putting it in the dependency array would re-publish the
+   * chrome on every keystroke, and a new object in the layout's state means a
+   * layout re-render — every character, forever.
+   */
+  const handlers = useRef({ save, saveAndPublish, wrap, prefixLine });
+  useEffect(() => {
+    handlers.current = { save, saveAndPublish, wrap, prefixLine };
+  });
+
+  // Publish the page's controls into the shell's two bars.
+  useEffect(() => {
+    setChrome({
+      title: story?.title ?? "",
+      // Nothing in the bars claims a position until the chapter has loaded —
+      // a trail reading "Ch. 00" for a moment is worse than an empty one.
+      meta: chapter ? `Ch. ${index}` : "",
+      overline: chapter ? `Chapter ${index}` : "",
+      status: (
+        <div className="relative">
+          <select
+            aria-label="Chapter status"
+            value={status}
+            onChange={(event) => {
+              setStatus(event.target.value);
+              setIsDirty(true);
+            }}
+            className={`h-8 w-auto cursor-pointer appearance-none rounded-[2px] bg-transparent pl-2 pr-7 text-[12px] transition-colors hover:bg-paper-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-arcane-bright [&>option]:bg-surface [&>option]:text-ink ${
+              status === "published" ? "text-positive" : "text-ink-muted"
+            }`}
+          >
+            <option value="draft">Draft</option>
+            <option value="published">Published</option>
+          </select>
+
+          <ChevronDown
+            className="pointer-events-none absolute right-2 top-1/2 size-3 -translate-y-1/2 text-ink-faint"
+            aria-hidden="true"
+          />
+        </div>
+      ),
+      actions: (
+        <>
+          <p className="hidden text-[11.5px] text-ink-faint sm:block" aria-live="polite">
+            {isSaving
+              ? "Saving…"
+              : savedAt
+                ? `Saved ${savedAt.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`
+                : isDirty
+                  ? "Unsaved"
+                  : ""}
+          </p>
+
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            onClick={() => handlers.current.save()}
+            disabled={isSaving}
+            title="Save draft (Ctrl/Cmd + S)"
+            aria-label="Save draft"
+          >
+            <Save aria-hidden="true" />
+          </Button>
+
+          <Button size="sm" onClick={() => handlers.current.saveAndPublish()} disabled={isSaving}>
+            {isSaving ? (
+              <>
+                <LoaderCircle className="animate-spin" aria-hidden="true" />
+                <span className="hidden sm:inline">Saving…</span>
+              </>
+            ) : (
+              <>
+                <ShieldCheck aria-hidden="true" />
+                Publish
+              </>
+            )}
+          </Button>
+        </>
+      ),
+      tools: (
+        <>
+          <ToolButton onClick={() => handlers.current.wrap("**")} label="Bold">
+            <Bold aria-hidden="true" />
+          </ToolButton>
+
+          <ToolButton onClick={() => handlers.current.wrap("_")} label="Italic">
+            <Italic aria-hidden="true" />
+          </ToolButton>
+
+          <ToolButton onClick={() => handlers.current.prefixLine("> ")} label="Block quote">
+            <Quote aria-hidden="true" />
+          </ToolButton>
+
+          <ToolButton onClick={() => handlers.current.prefixLine("— ")} label="Scene break">
+            <Minus aria-hidden="true" />
+          </ToolButton>
+
+          <span className="type-num ml-2 hidden text-ink-faint sm:inline">
+            {words.toLocaleString("en-GB")} words
+          </span>
+        </>
+      ),
+    });
+  }, [setChrome, story, chapter, index, status, isSaving, savedAt, isDirty, words]);
+
   if (loadError) {
     return (
       <ErrorState
@@ -155,153 +273,70 @@ export function ChapterEditorPage() {
   }
 
   return (
-    <>
-      <PageHeader
-        overline={`Create / Writing / Chapter ${String(chapter.index).padStart(2, "0")}`}
-        title={story.title}
-        backTo={`/studio/writing/${storyId}`}
-        backLabel="Story settings"
-        actions={
-          <>
-            <Button variant="ghost" asChild>
-              <Link to={`/studio/writing/${storyId}`}>Close</Link>
-            </Button>
-
-            <Button variant="outline" onClick={save} disabled={isSaving}>
-              {isSaving ? (
-                <>
-                  <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
-                  Saving…
-                </>
-              ) : (
-                "Save Draft"
-              )}
-            </Button>
-
-            <Button onClick={saveAndPublish} disabled={isSaving}>
-              Publish Chapter
-            </Button>
-          </>
-        }
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        save();
+      }}
+      className="flex flex-col"
+    >
+      {/* The title is the first line of the page, not a field above it. */}
+      <input
+        value={title}
+        onChange={(event) => {
+          setTitle(event.target.value);
+          setIsDirty(true);
+        }}
+        placeholder="Chapter title"
+        aria-label="Chapter title"
+        className="w-full border-0 border-b border-border/60 bg-transparent px-0 pb-3 font-reading text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.012em] text-ink placeholder:text-ink-faint transition-colors focus-visible:border-border-strong focus-visible:outline-none"
       />
 
-      <div className="max-w-[760px]">
-        <div className="grid gap-5 sm:grid-cols-[1fr_200px]">
-          <Field label="Chapter title" htmlFor="chapterTitle">
-            <Input
-              id="chapterTitle"
-              value={title}
-              onChange={(event) => {
-                setTitle(event.target.value);
-                setIsDirty(true);
-              }}
-              className="h-11 font-reading text-[17px]"
-              placeholder="Chapter title"
-            />
-          </Field>
+      <textarea
+        ref={textareaRef}
+        value={content}
+        onChange={(event) => {
+          setContent(event.target.value);
+          setIsDirty(true);
+        }}
+        placeholder="Begin the chapter. Blank lines separate paragraphs; the reader sets the first letter as a drop cap."
+        aria-label="Chapter text"
+        className="mt-6 min-h-[calc(100dvh-var(--editor-chrome)-20rem)] w-full resize-y bg-transparent px-0 py-0 font-reading text-[18.5px] leading-[1.78] text-ink placeholder:text-ink-faint focus:outline-none"
+      />
 
-          <Field label="Status" htmlFor="chapterStatus">
-            <Select
-              id="chapterStatus"
-              value={status}
-              onChange={(event) => {
-                setStatus(event.target.value);
-                setIsDirty(true);
-              }}
-            >
-              <option value="draft">Draft</option>
-              <option value="published">Published</option>
-            </Select>
-          </Field>
-        </div>
+      {serverError ? (
+        <p
+          role="alert"
+          className="mt-6 border-l-2 border-alert bg-alert/5 py-2 pl-3 text-[13px] text-alert"
+        >
+          {serverError}
+        </p>
+      ) : null}
 
-        {/* Writing surface */}
-        <div className="mt-6 border border-border bg-surface">
-          <div className="flex items-center gap-1 border-b border-border px-2 py-1.5">
-            <button
-              type="button"
-              onClick={() => wrap("**")}
-              title="Bold"
-              aria-label="Bold"
-              className="flex size-11 items-center justify-center rounded-[2px] text-ink-faint transition-colors hover:bg-paper-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-arcane-bright sm:size-8"
-            >
-              <Bold className="size-4" aria-hidden="true" />
-            </button>
+      <div className="mt-10 flex items-center justify-between border-t border-border pt-4">
+        <p className="text-[11.5px] text-ink-faint">
+          Markdown-lite · <span className="type-num">{words.toLocaleString("en-GB")}</span> words
+        </p>
 
-            <button
-              type="button"
-              onClick={() => wrap("_")}
-              title="Italic"
-              aria-label="Italic"
-              className="flex size-11 items-center justify-center rounded-[2px] text-ink-faint transition-colors hover:bg-paper-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-arcane-bright sm:size-8"
-            >
-              <Italic className="size-4" aria-hidden="true" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => prefixLine("> ")}
-              title="Block quote"
-              aria-label="Block quote"
-              className="flex size-11 items-center justify-center rounded-[2px] text-ink-faint transition-colors hover:bg-paper-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-arcane-bright sm:size-8"
-            >
-              <Quote className="size-4" aria-hidden="true" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => prefixLine("— ")}
-              title="Scene break"
-              aria-label="Scene break"
-              className="flex size-11 items-center justify-center rounded-[2px] text-ink-faint transition-colors hover:bg-paper-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-arcane-bright sm:size-8"
-            >
-              <Minus className="size-4" aria-hidden="true" />
-            </button>
-
-            <span className="type-num ml-auto pr-1 text-ink-faint">
-              {words.toLocaleString("en-GB")} words
-            </span>
-          </div>
-
-          <textarea
-            ref={textareaRef}
-            value={content}
-            onChange={(event) => {
-              setContent(event.target.value);
-              setIsDirty(true);
-            }}
-            placeholder="Begin the chapter. Blank lines separate paragraphs; the reader sets the first letter as a drop cap."
-            aria-label="Chapter text"
-            className="min-h-[440px] w-full resize-y bg-transparent px-5 py-5 font-reading text-[18.5px] leading-[1.78] text-ink placeholder:text-ink-faint focus:outline-none"
-          />
-        </div>
-
-        {serverError ? (
-          <p
-            role="alert"
-            className="mt-5 border-l-2 border-alert bg-alert/5 py-2 pl-3 text-[13px] text-alert"
-          >
-            {serverError}
-          </p>
-        ) : null}
-
-        <div className="mt-6 flex flex-col-reverse gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[12px] text-ink-faint" aria-live="polite">
-            {savedAt
-              ? `Saved at ${savedAt.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`
-              : isDirty
-                ? "Unsaved changes — not saved yet"
-                : "No changes since last save"}
-          </p>
-
-          <div className="flex items-center gap-3">
-            <Overline className="hidden sm:block">Markdown-lite</Overline>
-            <Button variant="ghost" asChild>
-              <Link to={`/studio/writing/${storyId}`}>Done</Link>
-            </Button>
-          </div>
-        </div>
+        <Button variant="ghost" asChild>
+          <Link to={`/studio/writing/${storyId}`}>Done</Link>
+        </Button>
       </div>
-    </>
+    </form>
+  );
+}
+
+/** One toolbar control. 40px on touch, 32px on pointer. */
+function ToolButton({ onClick, label, children }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      title={label}
+      aria-label={label}
+      className="flex size-10 items-center justify-center rounded-[2px] text-ink-faint transition-colors hover:bg-paper-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-arcane-bright sm:size-8 [&_svg]:size-4"
+    >
+      {children}
+    </button>
   );
 }
