@@ -5,7 +5,12 @@ import { LayoutGrid, List, Plus } from "lucide-react";
 import { loreService, universeService } from "@/services/mock-api";
 import { formatRelativeDate, pluralize } from "@/lib/utils";
 import { PageHeader } from "@/components/shared/page-header";
-import { Toolbar, ToolbarSearch, ToolbarSelect, ToolbarGroup } from "@/components/shared/toolbar";
+import {
+  Toolbar,
+  ToolbarSearch,
+  ToolbarSelect,
+  ToolbarGroup,
+} from "@/components/shared/toolbar";
 import { LoadingState } from "@/components/shared/loading-state";
 import { ErrorState } from "@/components/shared/error-state";
 import { EmptyState } from "@/components/shared/empty-state";
@@ -34,6 +39,7 @@ export function EncyclopediaPage() {
 
   const [universe, setUniverse] = useState(null);
   const [entries, setEntries] = useState([]);
+  const [deleteTarget, setDeleteTarget] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -95,7 +101,8 @@ export function EncyclopediaPage() {
     [entries],
   );
 
-  const hasFilters = query.trim().length > 0 || category !== "all" || canon !== "all";
+  const hasFilters =
+    query.trim().length > 0 || category !== "all" || canon !== "all";
 
   function resetFilters() {
     setQuery("");
@@ -103,10 +110,29 @@ export function EncyclopediaPage() {
     setCanon("all");
   }
 
+  async function handleDelete() {
+    if (!deleteTarget) return;
+
+    try {
+      await loreService.delete(deleteTarget.id);
+
+      setEntries((currentEntries) =>
+        currentEntries.filter((entry) => entry.id !== deleteTarget.id),
+      );
+      setOpenEntry(null);
+      setDeleteTarget(null);
+    } catch (deleteError) {
+      setError(deleteError.message);
+    }
+  }
+
   if (error) {
     return (
       <>
-        <PageHeader overline="Create / Worldbuilding / Encyclopedia" title="Encyclopedia" />
+        <PageHeader
+          overline="Create / Worldbuilding / Encyclopedia"
+          title="Encyclopedia"
+        />
         <ErrorState title="Encyclopedia unavailable" message={error} />
       </>
     );
@@ -206,7 +232,9 @@ export function EncyclopediaPage() {
             description="An encyclopedia starts with one entry. A character, a harbour, a rumour — any of them will do."
             action={
               <Button asChild>
-                <Link to={`/studio/worlds/${universeId}/lore/new`}>Write the first entry</Link>
+                <Link to={`/studio/worlds/${universeId}/lore/new`}>
+                  Write the first entry
+                </Link>
               </Button>
             }
           />
@@ -266,7 +294,8 @@ export function EncyclopediaPage() {
                     {entry.title}
                   </span>
                   <span className="mt-0.5 block truncate text-[12px] text-ink-faint sm:hidden">
-                    {entry.category} · edited {formatRelativeDate(entry.updatedAt)}
+                    {entry.category} · edited{" "}
+                    {formatRelativeDate(entry.updatedAt)}
                   </span>
                 </span>
 
@@ -274,7 +303,10 @@ export function EncyclopediaPage() {
                   {entry.category}
                 </span>
 
-                <CanonBadge status={entry.canon} className="hidden sm:inline-flex" />
+                <CanonBadge
+                  status={entry.canon}
+                  className="hidden sm:inline-flex"
+                />
 
                 <span className="hidden whitespace-nowrap text-[11.5px] text-ink-faint sm:block">
                   {formatRelativeDate(entry.updatedAt)}
@@ -286,7 +318,10 @@ export function EncyclopediaPage() {
       )}
 
       {!isLoading && filtered.length > 0 ? (
-        <p className="mt-6 text-[11.5px] uppercase tracking-[0.08em] text-ink-faint" aria-live="polite">
+        <p
+          className="mt-6 text-[11.5px] uppercase tracking-[0.08em] text-ink-faint"
+          aria-live="polite"
+        >
           {hasFilters
             ? `${filtered.length} of ${entries.length} entries`
             : `${entries.length} entries`}
@@ -294,7 +329,10 @@ export function EncyclopediaPage() {
       ) : null}
 
       {/* Entry detail — read in place, then move to the editor. */}
-      <Dialog open={Boolean(openEntry)} onOpenChange={(open) => (open ? null : setOpenEntry(null))}>
+      <Dialog
+        open={Boolean(openEntry)}
+        onOpenChange={(open) => (open ? null : setOpenEntry(null))}
+      >
         <DialogContent size="lg">
           {openEntry ? (
             <>
@@ -337,18 +375,52 @@ export function EncyclopediaPage() {
                   Edited {formatRelativeDate(openEntry.updatedAt)}
                 </p>
 
+                <Button
+                  variant="destructive"
+                  onClick={() => setDeleteTarget(openEntry)}
+                >
+                  Delete
+                </Button>
+
                 <Button variant="ghost" onClick={() => setOpenEntry(null)}>
                   Close
                 </Button>
 
                 <Button asChild>
-                  <Link to={`/studio/worlds/${universeId}/lore/${openEntry.id}`}>
+                  <Link
+                    to={`/studio/worlds/${universeId}/lore/${openEntry.id}`}
+                  >
                     Open in editor
                   </Link>
                 </Button>
               </DialogFooter>
             </>
           ) : null}
+        </DialogContent>
+      </Dialog>
+      <Dialog
+        open={Boolean(deleteTarget)}
+        onOpenChange={(open) => {
+          if (!open) setDeleteTarget(null);
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Delete lore entry?</DialogTitle>
+            <DialogDescription>
+              Are you sure you want to delete "{deleteTarget?.title}"? This
+              action cannot be undone.
+            </DialogDescription>
+          </DialogHeader>
+
+          <DialogFooter>
+            <Button variant="ghost" onClick={() => setDeleteTarget(null)}>
+              Cancel
+            </Button>
+            <Button variant="destructive" onClick={handleDelete}>
+              Confirm Delete
+            </Button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
 

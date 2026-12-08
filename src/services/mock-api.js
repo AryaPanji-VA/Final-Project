@@ -897,15 +897,30 @@ let campaigns = [
     status: "in progress",
     sessions: 3,
     updatedAt: "2026-11-24",
-    setting: "The leeward docks of Aethermoor, three days after the last mooring count.",
+    setting:
+      "The leeward docks of Aethermoor, three days after the last mooring count.",
     quests: [
-      { id: "q-1", title: "Find the surveyor's second ledger", status: "complete" },
+      {
+        id: "q-1",
+        title: "Find the surveyor's second ledger",
+        status: "complete",
+      },
       { id: "q-2", title: "Descend past the eighth landing", status: "active" },
       { id: "q-3", title: "Return the lantern crystal", status: "unstarted" },
     ],
     npcs: [
-      { id: "npc-1", name: "Mooring-Master Hale", role: "Employer", note: "Pays in charts." },
-      { id: "npc-2", name: "The Clerk Who Counts", role: "Obstacle", note: "Never blinks." },
+      {
+        id: "npc-1",
+        name: "Mooring-Master Hale",
+        role: "Employer",
+        note: "Pays in charts.",
+      },
+      {
+        id: "npc-2",
+        name: "The Clerk Who Counts",
+        role: "Obstacle",
+        note: "Never blinks.",
+      },
     ],
     notes: [
       {
@@ -928,11 +943,13 @@ let campaigns = [
     system: "System agnostic",
     universeId: "unv-1",
     creatorId: "c-1",
-    description: "A long-form political campaign across seven rival island courts.",
+    description:
+      "A long-form political campaign across seven rival island courts.",
     status: "draft",
     sessions: 0,
     updatedAt: "2026-11-11",
-    setting: "Seven courts, one disputed mooring, and a treaty nobody has read since year 214.",
+    setting:
+      "Seven courts, one disputed mooring, and a treaty nobody has read since year 214.",
     quests: [
       { id: "q-4", title: "Draft the seventh court", status: "unstarted" },
       { id: "q-5", title: "Decide who holds the mooring", status: "unstarted" },
@@ -1029,7 +1046,6 @@ export function resetArchive() {
   window.location.reload();
 }
 
-
 /* ------------------------------------------------------------------ */
 /* Derivations                                                         */
 /* ------------------------------------------------------------------ */
@@ -1075,7 +1091,8 @@ function decorateStory(story) {
     chapterCount: published.length,
     totalChapters: own.length,
     wordCount: own.reduce((sum, chapter) => sum + chapter.words, 0),
-    universe: universes.find((universe) => universe.id === story.universeId) ?? null,
+    universe:
+      universes.find((universe) => universe.id === story.universeId) ?? null,
   };
 }
 
@@ -1084,14 +1101,18 @@ function decorateUniverse(universe) {
 
   return {
     ...universe,
-    creator: creators.find((creator) => creator.id === universe.creatorId) ?? null,
+    creator:
+      creators.find((creator) => creator.id === universe.creatorId) ?? null,
     entries: own.length,
     characters: own.filter((entry) => entry.category === "Character").length,
     locations: own.filter((entry) => entry.category === "Location").length,
     factions: own.filter((entry) => entry.category === "Faction").length,
     events: events.filter((event) => event.universeId === universe.id).length,
     stories: stories
-      .filter((story) => story.universeId === universe.id && story.status === "published")
+      .filter(
+        (story) =>
+          story.universeId === universe.id && story.status === "published",
+      )
       .map(decorateStory),
     campaigns: campaigns
       .filter((campaign) => campaign.universeId === universe.id)
@@ -1106,7 +1127,9 @@ function decorateUniverse(universe) {
 export const storyService = {
   async listPublished() {
     await delay();
-    return stories.filter((story) => story.status === "published").map(decorateStory);
+    return stories
+      .filter((story) => story.status === "published")
+      .map(decorateStory);
   },
   async listAll() {
     await delay();
@@ -1115,15 +1138,21 @@ export const storyService = {
   /** Only the signed-in keeper's stories — the mock maps that to creators[0]. */
   async listMine() {
     await delay();
-    return stories.filter((story) => story.authorId === creators[0].id).map(decorateStory);
+    return stories
+      .filter((story) => story.authorId === creators[0].id)
+      .map(decorateStory);
   },
   async listByAuthor(authorId) {
     await delay();
-    return stories.filter((story) => story.authorId === authorId).map(decorateStory);
+    return stories
+      .filter((story) => story.authorId === authorId)
+      .map(decorateStory);
   },
   async get(idOrSlug) {
     await delay(220);
-    const story = stories.find((item) => item.id === idOrSlug || item.slug === idOrSlug);
+    const story = stories.find(
+      (item) => item.id === idOrSlug || item.slug === idOrSlug,
+    );
     return story ? decorateStory(story) : null;
   },
   async featured() {
@@ -1195,7 +1224,12 @@ export const chapterService = {
       typeof values.content === "string"
         ? values.content.split(/\s+/).filter(Boolean).length
         : chapters[index].words;
-    chapters[index] = { ...chapters[index], ...values, words, updatedAt: TODAY };
+    chapters[index] = {
+      ...chapters[index],
+      ...values,
+      words,
+      updatedAt: TODAY,
+    };
     persist();
     return chapters[index];
   },
@@ -1207,22 +1241,32 @@ export const creatorService = {
     return creators.map((creator) => ({
       ...creator,
       storyCount: stories.filter(
-        (story) => story.authorId === creator.id && story.status === "published",
+        (story) =>
+          story.authorId === creator.id && story.status === "published",
       ).length,
     }));
   },
   async get(handle) {
     await delay(220);
-    const creator = creators.find((item) => item.handle === handle || item.id === handle);
+    const creator = creators.find(
+      (item) => item.handle === handle || item.id === handle,
+    );
     if (!creator) return null;
 
     return {
       ...creator,
       stories: stories
-        .filter((story) => story.authorId === creator.id && story.status === "published")
+        .filter(
+          (story) =>
+            story.authorId === creator.id && story.status === "published",
+        )
         .map(decorateStory),
       universes: universes
-        .filter((universe) => universe.creatorId === creator.id && universe.visibility === "public")
+        .filter(
+          (universe) =>
+            universe.creatorId === creator.id &&
+            universe.visibility === "public",
+        )
         .map(decorateUniverse),
     };
   },
@@ -1235,7 +1279,9 @@ export const universeService = {
   },
   async listPublic() {
     await delay();
-    return universes.filter((universe) => universe.visibility === "public").map(decorateUniverse);
+    return universes
+      .filter((universe) => universe.visibility === "public")
+      .map(decorateUniverse);
   },
   async get(id) {
     await delay(220);
@@ -1262,7 +1308,9 @@ export const universeService = {
 export const loreService = {
   async list(universeId) {
     await delay();
-    return universeId ? lore.filter((entry) => entry.universeId === universeId) : lore;
+    return universeId
+      ? lore.filter((entry) => entry.universeId === universeId)
+      : lore;
   },
   async get(id) {
     await delay(180);
@@ -1290,12 +1338,27 @@ export const loreService = {
     persist();
     return lore[index];
   },
+  async delete(id) {
+    await delay(300);
+
+    const entry = lore.find((item) => item.id === id);
+    if (!entry) {
+      throw new Error("That entry could not be found.");
+    }
+
+    lore = lore.filter((item) => item.id !== id);
+
+    persist();
+    return entry;
+  },
 };
 
 export const timelineService = {
   async list(universeId) {
     await delay();
-    return universeId ? events.filter((event) => event.universeId === universeId) : events;
+    return universeId
+      ? events.filter((event) => event.universeId === universeId)
+      : events;
   },
   async create(universeId, values) {
     await delay(400);
@@ -1311,7 +1374,9 @@ export const campaignService = {
     await delay();
     return campaigns.map((campaign) => ({
       ...campaign,
-      universe: universes.find((universe) => universe.id === campaign.universeId) ?? null,
+      universe:
+        universes.find((universe) => universe.id === campaign.universeId) ??
+        null,
     }));
   },
   async get(id) {
@@ -1320,7 +1385,9 @@ export const campaignService = {
     return campaign
       ? {
           ...campaign,
-          universe: universes.find((universe) => universe.id === campaign.universeId) ?? null,
+          universe:
+            universes.find((universe) => universe.id === campaign.universeId) ??
+            null,
         }
       : null;
   },
@@ -1357,7 +1424,8 @@ export const libraryService = {
         .map((creator) => ({
           ...creator,
           storyCount: stories.filter(
-            (story) => story.authorId === creator.id && story.status === "published",
+            (story) =>
+              story.authorId === creator.id && story.status === "published",
           ).length,
         })),
       progress: Object.entries(library.progress)
