@@ -1,5 +1,6 @@
 import express from "express";
 import apiRouter from "./routes/index.js";
+import authRouter from "./routes/auth.js";
 
 const app = express();
 
@@ -18,6 +19,7 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use("/api/auth", authRouter);
 app.use("/api", apiRouter);
 
 app.use((req, res) => {
