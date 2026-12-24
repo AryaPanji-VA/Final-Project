@@ -1,9 +1,5 @@
 import { verifyToken } from "../lib/auth.js";
 
-/**
- * optionalAuth — membaca token kalau ada, tapi tidak menolak.
- * Dipakai di endpoint publik yang tampilannya berbeda saat login.
- */
 export function optionalAuth(req, res, next) {
   const header = req.headers.authorization ?? "";
   const [scheme, token] = header.split(" ");
@@ -23,9 +19,6 @@ export function optionalAuth(req, res, next) {
   next();
 }
 
-/**
- * requireAuth — wajib login. Menolak dengan 401 kalau tidak ada identitas.
- */
 export function requireAuth(req, res, next) {
   optionalAuth(req, res, () => {
     if (!req.user) {
@@ -35,15 +28,6 @@ export function requireAuth(req, res, next) {
   });
 }
 
-/**
- * requireOwner — otorisasi per-baris.
- *
- * Menerima fungsi `getOwnerId(req)` yang mencari pemilik data, lalu
- * membandingkannya dengan user yang login. Dipakai setelah requireAuth.
- *
- * Keputusan: data yang tidak ada dibalas 404, bukan 403 — supaya penebak
- * ID tidak bisa membedakan "tidak ada" dari "ada tapi bukan milikmu".
- */
 export function requireOwner(getOwnerId) {
   return async (req, res, next) => {
     try {

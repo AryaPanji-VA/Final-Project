@@ -1,7 +1,15 @@
 import express from "express";
+
 import apiRouter from "./routes/index.js";
 import authRouter from "./routes/auth.js";
 import meRouter from "./routes/me.js";
+import storiesRouter from "./routes/stories.js";
+import universesRouter from "./routes/universes.js";
+import chaptersRouter from "./routes/chapters.js";
+import loreRouter from "./routes/lore.js";
+import timelineRouter from "./routes/timeline.js";
+import creatorsRouter from "./routes/creators.js";
+import dashboardRouter from "./routes/dashboard.js";
 
 const app = express();
 
@@ -22,16 +30,21 @@ app.use((req, res, next) => {
 
 app.use("/api/auth", authRouter);
 app.use("/api/me", meRouter);
+app.use("/api/stories", storiesRouter);
+app.use("/api/universes", universesRouter);
+app.use("/api/chapters", chaptersRouter);
+app.use("/api/lore", loreRouter);
+app.use("/api/timeline", timelineRouter);
+app.use("/api/creators", creatorsRouter);
+app.use("/api/dashboard", dashboardRouter);
 app.use("/api", apiRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: "Endpoint tidak ditemukan " });
 });
 
-// Error handler — wajib 4 parameter supaya Express mengenalinya sebagai
-// error handler (bukan middleware biasa), meski `next` tidak dipakai.
-// eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
+  void next;
   console.error("ERROR:", err.message);
   res.status(500).json({ error: "Terjadi kesalahan di server" });
 });

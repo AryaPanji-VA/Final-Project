@@ -14,8 +14,7 @@ export default defineConfig([
       reactRefresh.configs.vite,
     ],
     rules: {
-      // Shadcn & context provider secara sengaja mengekspor fungsi/var
-      // bersama komponen; matikan rule fast-refresh untuk file ini.
+
       'react-refresh/only-export-components': 'off',
     },
     languageOptions: {
@@ -24,8 +23,7 @@ export default defineConfig([
     },
   },
   {
-    // Backend berjalan di Node, bukan browser: `process` dan `console`
-    // adalah global di sana, dan tidak ada React sama sekali.
+
     files: ['server/**/*.js'],
     languageOptions: {
       globals: globals.node,
