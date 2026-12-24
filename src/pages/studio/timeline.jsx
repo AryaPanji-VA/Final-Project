@@ -24,13 +24,6 @@ import {
 } from "@/components/ui/dialog";
 import { CanonBadge } from "@/components/ui/badge";
 
-/**
- * TimelinePage — the editorial vertical chronology (§9.7).
- *
- * Not a table with a date column: a single hairline rule down the left, a
- * diamond at each event (brass for canon, moss for draft, hollow for legend),
- * and era names set as section dividers so the page has rhythm.
- */
 export function TimelinePage() {
   const { universeId } = useParams();
 
@@ -73,7 +66,6 @@ export function TimelinePage() {
     };
   }, [universeId]);
 
-  // Group by era, preserving the order the eras first appear in.
   const eras = useMemo(() => {
     const order = [];
     const grouped = new Map();
@@ -143,7 +135,7 @@ export function TimelinePage() {
         <div className="max-w-[760px]">
           {eras.map(({ era, items }) => (
             <section key={era} className="mb-12 last:mb-0">
-              {/* Era divider: rule + overline, the page's editorial rhythm. */}
+              {}
               <div className="flex items-center gap-3">
                 <span aria-hidden="true" className="h-px flex-1 bg-border" />
                 <h2 className="overline shrink-0 text-brass">{era}</h2>

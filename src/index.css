@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-/* Menambah Deklarasi Font Baru */
 @font-face {
   font-family: "Cinzel";
   src: url("/fonts/cinzel/Cinzel-VariableFont_wght.ttf") format("truetype");
@@ -18,11 +17,6 @@
   font-display: swap;
 }
 
-/* No italic asset ships locally. Deliberately NO italic @font-face: an
-   unmatched italic request falls back to the normal face and the browser
-   synthesizes an oblique, keeping `em` in reader prose in Cormorant's
-   rhythm instead of swapping family. */
-
 @font-face {
   font-family: "Inter";
   src: url("/fonts/inter/Inter-VariableFont_opsz,wght.ttf") format("truetype");
@@ -31,8 +25,6 @@
   font-display: swap;
 }
 
-/* Theme variant. `parchment` is the reader's paper theme (§2.3) — a warm
-   vellum ground with black ink, not an inversion of the dark archive. */
 @custom-variant parchment (&:where([data-theme="parchment"], [data-theme="parchment"] *));
 
 @theme {
@@ -44,51 +36,36 @@
   --font-reading: "Cormorant Garamond", serif;
   --font-ui: "Inter", sans-serif;
 
-  /* ================================================================== */
-  /* Obsidian — the archive ground (§2.2)                                */
-  /* Every text token is AA-checked against paper, surface and raised;   */
-  /* the ratio is recorded so a later tweak cannot break it silently.    */
-  /* ================================================================== */
+  --color-paper: #111216;
+  --color-surface: #191a20;
+  --color-paper-muted: #1f2128;
+  --color-parchment: #24191d;
 
-  --color-paper: #111216; /* obsidian ground */
-  --color-surface: #191a20; /* panels, sidebar, sheets */
-  --color-paper-muted: #1f2128; /* raised rows, hover, inputs */
-  --color-parchment: #24191d; /* blood-wine panel */
+  --color-ink: #ede7da;
+  --color-ink-muted: #ada69a;
+  --color-ink-faint: #918b7f;
 
-  --color-ink: #ede7da; /* 15.2 / 14.1 / 13.1 */
-  --color-ink-muted: #ada69a; /*  7.8 /  7.2 /  6.7 */
-  --color-ink-faint: #918b7f; /*  5.5 /  5.1 /  4.8 */
-
-  /* Crimson — action and consequence. */
-  --color-crimson: #702d3b; /* fill only: 8.3 with onaccent */
+  --color-crimson: #702d3b;
   --color-crimson-deep: #561f2c;
-  --color-crimson-bright: #ce7178; /*  5.6 / 5.2 / 4.8 — crimson as text */
+  --color-crimson-bright: #ce7178;
 
-  /* Arcane — navigation and reference. */
-  --color-arcane: #263b59; /* fill: 9.5 with onaccent */
+  --color-arcane: #263b59;
   --color-arcane-deep: #1b2a40;
-  --color-arcane-bright: #8fa7dc; /*  7.8 — links, focus, progress */
+  --color-arcane-bright: #8fa7dc;
 
-  /* Brass — fittings only. */
-  --color-brass: #b39459; /*  6.5 */
-  --color-brass-quiet: #9b8a66; /*  5.5 / 4.8 / 5.1 */
+  --color-brass: #b39459;
+  --color-brass-quiet: #9b8a66;
 
   --color-border: #2a2b33;
   --color-border-strong: #3a3c46;
-  --color-control: #5a5c68; /* 3:1 — form field borders */
+  --color-control: #5a5c68;
 
-  --color-positive: #8aae80; /*  7.5 */
-  --color-caution: #d2a45e; /*  8.2 */
-  --color-alert: #e08268; /*  6.7 */
+  --color-positive: #8aae80;
+  --color-caution: #d2a45e;
+  --color-alert: #e08268;
 
-  /* Text that sits ON a crimson or arcane fill. Never `ink` here. */
   --color-onaccent: #f3e9eb;
 
-  /* ---- Legacy aliases ------------------------------------------------
-     No component should need these any more: the v2.1 sweep replaced every
-     forest / moss / cobalt / brass-decor reference with its new role. They are
-     kept as inert pointers so any straggler (a stale branch, an old snippet)
-     resolves to the right colour instead of rendering transparent. */
   --color-forest: #702d3b;
   --color-forest-deep: #561f2c;
   --color-moss: #9b8a66;
@@ -122,7 +99,6 @@
   --color-destructive-strong: #c2653f;
   --color-destructive-muted: rgba(224, 130, 104, 0.1);
 
-  /* Radius: near-square. Print does not round corners. */
   --radius-sm: 2px;
   --radius-md: 3px;
   --radius-lg: 4px;
@@ -137,9 +113,6 @@
     color-scheme: dark;
   }
 
-  /* ---- Parchment (reader only) --------------------------------------
-     Remapping the semantic tokens means every component follows the theme
-     without a second stylesheet. */
   [data-theme="parchment"] {
     color-scheme: light;
 
@@ -148,9 +121,9 @@
     --color-paper-muted: #dcd2be;
     --color-parchment: #d3c7ae;
 
-    --color-ink: #14151a; /* 13.9 / 15.3 */
-    --color-ink-muted: #3a3830; /*  8.9 /  9.9 */
-    --color-ink-faint: #5a564b; /*  5.6 /  6.2 */
+    --color-ink: #14151a;
+    --color-ink-muted: #3a3830;
+    --color-ink-faint: #5a564b;
 
     --color-crimson: #6e2b37;
     --color-crimson-deep: #571f2a;
@@ -189,7 +162,7 @@
   body {
     @apply bg-paper font-ui text-ink antialiased;
     font-optical-sizing: auto;
-    /* clip, not hidden — hidden breaks every sticky descendant */
+
     overflow-x: clip;
   }
 
@@ -198,20 +171,12 @@
     color: var(--color-ink);
   }
 
-  /* Default focus ring for every interactive element. Components that draw
-     their own ring opt out with `focus-visible:outline-none`; anything plain
-     (nav links, inline links, rows) falls back to this outline, so keyboard
-     users always see where they are. Arcane, because focus is navigation. */
   :focus-visible {
     outline: 2px solid var(--color-arcane-bright);
     outline-offset: 2px;
     border-radius: 1px;
   }
 
-  /* Headings default to the reading serif (Cormorant Garamond). Cormorant
-     runs lighter than a text serif at 400, so the default weight is 500.
-     Components that want the display face opt in explicitly with
-     `font-display`; interface headings opt into `font-ui`. */
   h1,
   h2,
   h3 {
@@ -229,15 +194,6 @@
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* Material — paper grain (§4)                                         */
-/* ------------------------------------------------------------------ */
-
-/**
- * One fixed grain layer. On a dark ground it is `screen` at very low opacity:
- * the surface reads as tooth, not as a filter. Sits above content, below
- * dialogs (z-40 vs the dialog's z-50).
- */
 .grain {
   position: fixed;
   inset: 0;
@@ -259,26 +215,17 @@
   }
 }
 
-/**
- * Ink wash — the single lit place on a page (§4).
- * A soft wine/arcane bloom behind a hero composition. One per page, never
- * behind body text, never on a card.
- */
 .ink-wash {
   position: relative;
   isolation: isolate;
-  /* The bloom is deliberately oversized (−8% each side) so it fades out past
-     the edges; clip keeps that overhang from widening the page. */
+
   overflow: clip;
 }
 
 .ink-wash::before {
   content: "";
   position: absolute;
-  /* Only the top overhangs: the bloom should rise above the header, and
-     `.ink-wash` clips the sides anyway. A horizontal overhang would make the
-     gradient box wider than the clip, so the radial would still be carrying
-     alpha where the clip lands — a hard vertical seam down the right edge. */
+
   inset: -18% 0 0;
   z-index: -1;
   pointer-events: none;
@@ -293,8 +240,7 @@
       rgba(38, 59, 89, 0.3) 0%,
       transparent 70%
     );
-  /* Belt and braces: taper the last fifth so the bloom is at zero exactly
-     where the clip is, at any viewport width. */
+
   mask-image: linear-gradient(to right, #000 0%, #000 80%, transparent 100%);
 }
 
@@ -305,10 +251,6 @@
     transparent 68%
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Motion — mask slides and clip reveals, not opacity fades (§8)       */
-/* ------------------------------------------------------------------ */
 
 @keyframes mask-up {
   from {
@@ -384,7 +326,6 @@
   }
 }
 
-/* Line-mask reveal: wrap the line, animate the inner span. */
 .mask-line {
   display: block;
   overflow: hidden;
@@ -395,7 +336,6 @@
   animation: mask-up 620ms var(--ease-editorial) both;
 }
 
-/* Page entrance: a short clip reveal on the content column. */
 .page-enter {
   animation: clip-in 340ms var(--ease-editorial) both;
 }
@@ -423,32 +363,6 @@
 .skeleton {
   animation: shimmer 1.6s ease-in-out infinite;
 }
-
-/* ------------------------------------------------------------------ */
-/* Utilities                                                           */
-/* ------------------------------------------------------------------ */
-
-/* ================================================================== */
-/* Type hierarchy (§1.2)                                               */
-/*                                                                     */
-/* Three local families, three jobs. Nothing else sets a family:       */
-/*   Cinzel (font-display)  — brand, universe names, editorial accents. */
-/*   Cormorant (font-reading) — anything a reader reads as literature.  */
-/*   Inter (font-ui)        — chrome, controls, metadata, dense data.   */
-/*                                                                     */
-/* The ladder below is the whole scale. A component picks a rung and    */
-/* sets size only; weight, tracking and leading come from the rung so   */
-/* a heading cannot drift out of tune one file at a time.               */
-/*                                                                     */
-/*   type-display     masthead statements, brand lockups               */
-/*   type-page        page titles (public + workspace)                 */
-/*   type-section     section headings inside a page                   */
-/*   type-ui-title    card/row titles in dense workspace surfaces      */
-/*   type-meta        overlines, folios, counters, table metadata      */
-/*                                                                     */
-/* Weights stay inside the shipped variable ranges: Cinzel 400–900,     */
-/* Cormorant Garamond 300–700, Inter 100–900. No synthetic bolding.     */
-/* ================================================================== */
 
 @utility type-display {
   font-family: var(--font-display);
@@ -491,8 +405,6 @@
   text-transform: uppercase;
 }
 
-/* Numeric rung: counters, word counts, folios. Tabular figures so a column of
-   numbers aligns; no uppercase or tracking, because a number is not a label. */
 @utility type-num {
   font-family: var(--font-ui);
   font-size: 11px;
@@ -501,7 +413,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Boxed archival label — the printed catalogue tag. */
 @utility label-box {
   display: inline-flex;
   align-items: center;
@@ -526,16 +437,10 @@
   text-transform: uppercase;
 }
 
-/* Long-form reading measure. */
 @utility prose-measure {
   max-width: 34em;
 }
 
-/* Reading typography for the chapter body — the one place the archive asks to
-   be read rather than scanned. Cormorant Garamond is an old-style face: its
-   x-height runs small and its stems light, so the base size is set larger than
-   a UI serif would need and the leading stays open (1.8) for long passages.
-   --reader-scale is the reader's own type-size control, multiplied in. */
 @utility reading {
   font-family: var(--font-reading);
   font-size: calc(
@@ -552,7 +457,6 @@
     margin-block: 0 1.5em;
   }
 
-  /* The last paragraph before a heading should not double up with it. */
   & p:last-child {
     margin-block-end: 0;
   }
@@ -583,9 +487,6 @@
     margin-block: 1.5em 0.4em;
   }
 
-  /* No italic file ships with these fonts, so the browser synthesises the
-     oblique. `font-synthesis-style` is left at its default (on) so `<em>` in
-     narrative prose still slants; the family is pinned so it never swaps. */
   & em,
   & i,
   & cite {
@@ -598,7 +499,6 @@
     font-weight: 600;
   }
 
-  /* Literary quotation inside a chapter. */
   & blockquote {
     margin-block: 1.8em;
     padding-inline-start: 1.1em;
@@ -612,7 +512,6 @@
     margin-block-end: 0;
   }
 
-  /* Scene break: a centred mark instead of an empty paragraph. */
   & hr {
     margin-block: 2em;
     border: 0;
@@ -627,7 +526,6 @@
   }
 }
 
-/* Cartographic rule: a hairline with a centred brass tick. */
 @utility rule-ornament {
   position: relative;
   height: 1px;
@@ -675,10 +573,6 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-
-/* ------------------------------------------------------------------ */
-/* Reduced motion — user setting and OS preference (§8)                */
-/* ------------------------------------------------------------------ */
 
 html[data-reduce-motion="true"] *,
 html[data-reduce-motion="true"] *::before,

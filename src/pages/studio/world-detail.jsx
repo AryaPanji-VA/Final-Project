@@ -12,7 +12,6 @@ import { SectionHead } from "@/components/shared/section-head";
 import { CanonBadge, GenreTag } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
-/** WorldDetailPage — the worldbuilding workspace for one universe (§9.6, §9.7). */
 export function WorldDetailPage() {
   const { universeId } = useParams();
 
@@ -85,7 +84,7 @@ export function WorldDetailPage() {
         }
       />
 
-      {/* Cover strip: the plate reads as a survey sheet, not a hero photo. */}
+      {}
       <section className="relative mb-8 overflow-hidden border border-border bg-paper-muted">
         <div className="relative flex aspect-[21/9] max-h-[240px] items-center justify-center">
           <span aria-hidden="true" className="absolute inset-y-0 left-[22%] w-px bg-ink/10" />
@@ -122,7 +121,7 @@ export function WorldDetailPage() {
         <Stat value={events.length} label="Events" />
       </StatRow>
 
-      {/* Quick navigation — three places to work, stated plainly. */}
+      {}
       <div className="mt-10 grid gap-4 sm:grid-cols-2">
         <Link
           to={`/studio/worlds/${universeId}/lore`}
@@ -159,7 +158,7 @@ export function WorldDetailPage() {
         </Link>
       </div>
 
-      {/* Recently updated entries */}
+      {}
       <section className="mt-12">
         <SectionHead
           overline="Recently updated"

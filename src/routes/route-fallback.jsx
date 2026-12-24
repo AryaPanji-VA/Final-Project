@@ -1,11 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
-/**
- * RouteFallback — shown while a split route chunk is downloading.
- *
- * A skeleton of the page masthead plus a content block: the same shapes the
- * page will paint, so the swap does not jump. No spinner (§7.3).
- */
 export function RouteFallback() {
   return (
     <div

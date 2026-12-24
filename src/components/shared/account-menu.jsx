@@ -5,7 +5,6 @@ import { cn, getInitials } from "@/lib/utils";
 import { useAuth } from "@/hooks/use-auth";
 import { Dropdown, DropdownItem, DropdownLabel, DropdownSeparator } from "@/components/ui/dropdown";
 
-/** AccountMenu — avatar + name in the top bar, with the account dropdown. */
 export function AccountMenu({ className }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();

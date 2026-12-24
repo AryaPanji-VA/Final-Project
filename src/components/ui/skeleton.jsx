@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils";
 
-/** Skeleton — a quiet paper-grey block. Content loading only, never a spinner. */
 function Skeleton({ className, ...props }) {
   return (
     <div
@@ -11,7 +10,6 @@ function Skeleton({ className, ...props }) {
   );
 }
 
-/** Cover-shaped skeleton for story cards (2:3 portrait). */
 function SkeletonCover({ className }) {
   return <Skeleton className={cn("aspect-[2/3] w-full", className)} />;
 }

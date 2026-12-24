@@ -3,7 +3,6 @@ import { ChevronRight } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
-/** Route segment → readable label. IDs are replaced by the entity they name. */
 const LABELS = {
   studio: "Studio",
   writing: "Writing Studio",
@@ -22,11 +21,6 @@ const LABELS = {
   new: "New",
 };
 
-/**
- * Breadcrumbs — the workspace navbar's contextual trail (§5).
- * Segments that look like ids (`unv-1`, `st-1`, `c-2`, `lore-3`) are skipped:
- * they are not readable, and their parent already says where you are.
- */
 export function Breadcrumbs({ className }) {
   const { pathname } = useLocation();
 

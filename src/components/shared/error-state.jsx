@@ -1,10 +1,6 @@
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
-/**
- * ErrorState — an alert rule with a retry action, not a red box.
- * A single 2px rule in the margin carries the emphasis; the copy does the rest.
- */
 export function ErrorState({
   title = "Something went wrong",
   message = "The archive could not be read. Please try again.",

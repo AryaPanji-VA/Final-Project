@@ -7,10 +7,6 @@ import { StoryCover } from "@/components/shared/story-cover";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 
-/**
- * Global search over published stories and creators. Frontend-only: it queries
- * the same services the pages use, so results match this session's archive.
- */
 export function SearchDialog({ open, onOpenChange }) {
   const navigate = useNavigate();
 

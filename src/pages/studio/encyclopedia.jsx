@@ -27,13 +27,6 @@ import {
 } from "@/components/ui/dialog";
 import { LORE_CATEGORIES } from "@/schemas/lore-schema";
 
-/**
- * EncyclopediaPage — the lore archive for one universe (§9.7).
- *
- * A printed index rather than a card grid: entries carry a category overline,
- * a serif title and a two-line summary, with canon status as a catalogue tag.
- * The view toggle switches between a three-column index and a ruled list.
- */
 export function EncyclopediaPage() {
   const { universeId } = useParams();
 
@@ -328,7 +321,7 @@ export function EncyclopediaPage() {
         </p>
       ) : null}
 
-      {/* Entry detail — read in place, then move to the editor. */}
+      {}
       <Dialog
         open={Boolean(openEntry)}
         onOpenChange={(open) => (open ? null : setOpenEntry(null))}
@@ -424,7 +417,7 @@ export function EncyclopediaPage() {
         </DialogContent>
       </Dialog>
 
-      {/* Deep link from the universe overview: ?entry=<id> opens that entry. */}
+      {}
     </>
   );
 }

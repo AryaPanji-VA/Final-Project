@@ -1,9 +1,5 @@
 import { apiFetch } from "./api";
 
-/* ------------------------------------------------------------------ */
-/* Auth (mock)                                                         */
-/* ------------------------------------------------------------------ */
-
 const TOKEN_KEY = "lorekeeper_token";
 const USER_KEY = "lorekeeper_user";
 
@@ -50,10 +46,6 @@ export function logout() {
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(USER_KEY);
 }
-
-/* ------------------------------------------------------------------ */
-/* Seed store — in memory for the session, never persisted.            */
-/* ------------------------------------------------------------------ */
 
 const TODAY = "2026-11-27";
 
@@ -959,7 +951,6 @@ let campaigns = [
   },
 ];
 
-/* Reader state — bookmarks, progress, follows. */
 let library = {
   bookmarks: ["st-2", "st-4"],
   progress: {
@@ -970,26 +961,8 @@ let library = {
   follows: ["c-1", "c-3"],
 };
 
-/* ------------------------------------------------------------------ */
-/* Local persistence                                                   */
-/* ------------------------------------------------------------------ */
-
-/**
- * Everything above is the seed. Mutations are mirrored into localStorage so a
- * reload does not silently discard work — this is browser-local persistence,
- * not a server, and the UI says so wherever it matters.
- *
- * Only the mutable collections are stored; creators are reference data.
- */
 const STORE_KEY = "lorekeeper_store_v1";
 
-/**
- * Seed version. Bump this whenever the seed archive changes shape or gains
- * entries: a saved store from an older seed is then discarded instead of
- * shadowing the new seed. Without it, any browser that has ever run this app
- * keeps its first snapshot forever, and every later seed edit is invisible —
- * which looks exactly like the app failing to load the new data.
- */
 const SEED_VERSION = 2;
 
 function persist() {
@@ -1008,7 +981,7 @@ function persist() {
       }),
     );
   } catch {
-    // Quota or a private-mode restriction: the session still works in memory.
+    void 0;
   }
 }
 
@@ -1022,8 +995,6 @@ function hydrate() {
 
   if (!saved) return;
 
-  // A store written by an older seed is stale: keep the seed that shipped with
-  // this build and let the next write overwrite the old snapshot.
   if (saved.seedVersion !== SEED_VERSION) {
     localStorage.removeItem(STORE_KEY);
     return;
@@ -1040,21 +1011,15 @@ function hydrate() {
 
 hydrate();
 
-/** Test/settings hook: drop local changes and return to the seed archive. */
 export function resetArchive() {
   localStorage.removeItem(STORE_KEY);
   window.location.reload();
 }
 
-/* ------------------------------------------------------------------ */
-/* Derivations                                                         */
-/* ------------------------------------------------------------------ */
-
 function shortId(prefix) {
   return `${prefix}-${Math.random().toString(36).slice(2, 9)}`;
 }
 
-/** Readable URL slug from a title, kept unique against existing stories. */
 function slugify(title) {
   const base =
     title
@@ -1079,7 +1044,6 @@ function chaptersOf(storyId) {
     .sort((a, b) => a.index - b.index);
 }
 
-/** Story + author + chapters + derived counts. Single source for card meta. */
 function decorateStory(story) {
   const own = chaptersOf(story.id);
   const published = own.filter((chapter) => chapter.status === "published");
@@ -1120,10 +1084,6 @@ function decorateUniverse(universe) {
   };
 }
 
-/* ------------------------------------------------------------------ */
-/* Services                                                            */
-/* ------------------------------------------------------------------ */
-
 export const storyService = {
   async listPublished() {
     await delay();
@@ -1135,7 +1095,7 @@ export const storyService = {
     await delay();
     return stories.map(decorateStory);
   },
-  /** Only the signed-in keeper's stories — the mock maps that to creators[0]. */
+
   async listMine() {
     await delay();
     return stories

@@ -20,13 +20,6 @@ import { ErrorState } from "@/components/shared/error-state";
 import { Button } from "@/components/ui/button";
 import { Overline } from "@/components/ui/card";
 
-/**
- * DashboardPage — the keeper's desk (§9.1 for the signed-in case).
- *
- * Figures are set as folio numbers over a rule, never KPI tiles; the page reads
- * top-down as: who you are, what the archive holds, what you were reading, what
- * you last touched, and the three things worth doing next.
- */
 export function DashboardPage() {
   const { user } = useAuth();
 
@@ -127,7 +120,7 @@ export function DashboardPage() {
             />
           </StatRow>
 
-          {/* Recently opened worlds */}
+          {}
           <section className="mt-12">
             <SectionHead
               overline="Recently opened"
@@ -175,7 +168,7 @@ export function DashboardPage() {
             )}
           </section>
 
-          {/* Continue reading */}
+          {}
           <section className="mt-14">
             <SectionHead
               overline="Reading"
@@ -226,7 +219,7 @@ export function DashboardPage() {
             )}
           </section>
 
-          {/* Drafts */}
+          {}
           <section className="mt-14">
             <SectionHead
               overline="Writing"
@@ -274,7 +267,7 @@ export function DashboardPage() {
             )}
           </section>
 
-          {/* Quick actions — three doors, stated plainly. */}
+          {}
           <section className="mt-14">
             <Overline className="border-b border-border pb-2">Next</Overline>
 

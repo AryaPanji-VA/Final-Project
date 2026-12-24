@@ -4,11 +4,6 @@ import { Lock } from "lucide-react";
 import { cn, formatRelativeDate, getInitials, pluralize } from "@/lib/utils";
 import { GenreTag } from "@/components/ui/badge";
 
-/**
- * UniverseCover — a cartographic plate. No photography exists for these
- * worlds, so the cover is drawn: a tone field, a rule grid, an oversized
- * initial, and the genre stamped in the corner. Designed, not a placeholder.
- */
 export function UniverseCover({ universe, className, children }) {
   return (
     <div
@@ -17,13 +12,13 @@ export function UniverseCover({ universe, className, children }) {
         className,
       )}
     >
-      {/* Survey grid: two verticals, one horizontal, offset — reads as a plate. */}
+      {}
       <span aria-hidden="true" className="absolute inset-y-0 left-[22%] w-px bg-ink/10" />
       <span aria-hidden="true" className="absolute inset-y-0 left-[63%] w-px bg-ink/10" />
       <span aria-hidden="true" className="absolute inset-x-0 top-[38%] h-px bg-ink/10" />
       <span aria-hidden="true" className="absolute inset-x-0 bottom-[22%] h-px bg-ink/10" />
 
-      {/* Ornament, not content: the card's heading carries the world's name. */}
+      {}
       <span
         aria-hidden="true"
         className="type-display relative text-[clamp(1.9rem,1.2rem+2.6vw,3.15rem)] leading-none text-crimson-bright/30"
@@ -50,10 +45,6 @@ export function UniverseCover({ universe, className, children }) {
   );
 }
 
-/**
- * UniverseCard — cover plate, title, description, folio meta. No drop shadow
- * and no lift; the border darkens and the plate rules warm instead.
- */
 export function UniverseCard({ universe, className, showCreator = false, meta = "updated" }) {
   const metaText =
     meta === "opened"
@@ -102,7 +93,6 @@ export function UniverseCard({ universe, className, showCreator = false, meta = 
   );
 }
 
-/** Compact universe row for sidebars and cross-links. */
 export function UniverseRow({ universe, className }) {
   return (
     <Link

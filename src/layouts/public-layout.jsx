@@ -14,18 +14,10 @@ const PUBLIC_LINKS = [
   { to: "/creators", label: "Creators" },
 ];
 
-/**
- * PublicLayout — the editorial shell (§7.1).
- *
- * A single hairline top bar, no sidebar, wide content column. Public pages are
- * for reading, so navigation stays out of the way and the content is the hero.
- */
 export function PublicLayout({ children }) {
   const { isAuthenticated } = useAuth();
   const { pathname } = useLocation();
 
-  // The drawer remembers the route it was opened on, so navigating closes it
-  // without a setState-in-effect.
   const [menuPath, setMenuPath] = useState(null);
   const isMenuOpen = menuPath === pathname;
 

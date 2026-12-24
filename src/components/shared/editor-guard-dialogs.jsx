@@ -8,19 +8,10 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-/** "14:28" — the same clock the save line uses, so the two never disagree. */
 function clock(value) {
   return new Date(value).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 }
 
-/**
- * DraftRecoveryDialog — the offer made when a local draft is newer than the
- * saved chapter (§1.3).
- *
- * The preview matters more than the wording: the writer has to recognise the
- * text before choosing, so the first three lines are shown verbatim in the
- * reading face. `whitespace-pre-line` keeps the paragraph breaks visible.
- */
 export function DraftRecoveryDialog({ draft, onRestore, onDiscard }) {
   const preview = (draft?.content ?? "").trim().split("\n").filter(Boolean).slice(0, 3).join("\n");
 
@@ -53,11 +44,6 @@ export function DraftRecoveryDialog({ draft, onRestore, onDiscard }) {
   );
 }
 
-/**
- * UnsavedChangesDialog — the guard for leaving the editor with unsaved work
- * (§1.3). Three exits, because two would force a choice between losing work and
- * never leaving: staying put is always allowed.
- */
 export function UnsavedChangesDialog({ open, isSaving, onStay, onDiscard, onSaveAndLeave }) {
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onStay()}>

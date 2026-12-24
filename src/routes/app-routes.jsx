@@ -15,11 +15,7 @@ import { EditorLayout } from "@/layouts/editor-layout";
 import { AuthLayout } from "@/layouts/auth-layout";
 import { ProtectedRoute } from "./protected-route";
 import { RouteFallback } from "./route-fallback";
-/**
- * The home, discover and auth pages are the first paint for most visitors, so
- * they load with the shell. Everything else is split: a reader who lands on a
- * story should not download the chapter editor and the campaign board.
- */
+
 import { HomePage } from "@/pages/home/home";
 import { DiscoverPage } from "@/pages/discover/discover";
 import { LoginPage } from "@/pages/auth/login";
@@ -129,7 +125,7 @@ const SettingsPage = lazy(() =>
     default: module.SettingsPage,
   })),
 );
-/** Suspense boundary for the lazy pages, as the root route's element. */
+
 function RootSuspense() {
   return (
     <Suspense fallback={<RouteFallback />}>
@@ -137,25 +133,11 @@ function RootSuspense() {
     </Suspense>
   );
 }
-/**
- * The route tree, as a **data router**.
- *
- * The JSX is the same tree it always was. What changed is the wrapper:
- * `<BrowserRouter><Routes>…</Routes></BrowserRouter>` became
- * `createBrowserRouter(createRoutesFromElements(…))` + `<RouterProvider>`.
- *
- * The reason is one hook. `useBlocker` — the guard that stops an in-app
- * navigation when a chapter has unsaved work (§1.2.2) — reads its state from
- * `DataRouterContext`, which `<BrowserRouter>` does not provide. Called under
- * `<BrowserRouter>` it throws "useBlocker must be used within a data router".
- * A data router is the supported way to get that guard, so this migration is
- * the prerequisite for Phase 1. Nothing else changes: same layouts, same lazy
- * pages, same URLs.
- */
+
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route element={<RootSuspense />}>
-      {/* Public, editorial shell */}
+      {}
       <Route element={<PublicLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/discover" element={<DiscoverPage />} />
@@ -165,14 +147,14 @@ const router = createBrowserRouter(
         <Route path="/creators/:handle" element={<CreatorProfilePage />} />
         <Route path="/universes/:universeId" element={<UniverseDetailPage />} />
       </Route>
-      {/* Immersive reader */}
+      {}
       <Route element={<ImmersiveLayout />}>
         <Route
           path="/stories/:slug/read/:chapterId"
           element={<StoryReaderPage />}
         />
       </Route>
-      {/* Authenticated workspace */}
+      {}
       <Route element={<ProtectedRoute />}>
         <Route element={<WorkspaceLayout />}>
           <Route path="/dashboard" element={<DashboardPage />} />
@@ -210,8 +192,8 @@ const router = createBrowserRouter(
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/settings" element={<SettingsPage />} />
         </Route>
-        {/* Writing surfaces get the editor shell: no sidebar, no page
-            header, the document starts at the top of the viewport. */}
+        {
+}
         <Route element={<EditorLayout />}>
           <Route
             path="/studio/writing/:storyId/chapter/:chapterId"
@@ -219,7 +201,7 @@ const router = createBrowserRouter(
           />
         </Route>
       </Route>
-      {/* Auth */}
+      {}
       <Route
         path="/login"
         element={
@@ -236,8 +218,8 @@ const router = createBrowserRouter(
           </AuthLayout>
         }
       />
-      {/* Legacy routes from the universe-first structure: old links keep
-          working instead of falling through to the home page. */}
+      {
+}
       <Route element={<ProtectedRoute />}>
         <Route element={<WorkspaceLayout />}>
           <Route
@@ -265,12 +247,12 @@ const router = createBrowserRouter(
 export function AppRoutes() {
   return <RouterProvider router={router} />;
 }
-/** /universes/:id/lore → /studio/worlds/:id/lore, preserving the id. */
+
 function LegacyLoreRedirect() {
   const { universeId } = useParams();
   return <Navigate to={`/studio/worlds/${universeId}/lore`} replace />;
 }
-/** /universes/:id/timeline → /studio/worlds/:id/timeline. */
+
 function LegacyTimelineRedirect() {
   const { universeId } = useParams();
   return <Navigate to={`/studio/worlds/${universeId}/timeline`} replace />;

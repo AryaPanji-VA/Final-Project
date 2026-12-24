@@ -90,8 +90,8 @@ export function HomePage() {
         }
       />
 
-      {/* Featured shelf — the signature interaction: books standing spine-out,
-          scrubbed by drag, arrow keys or a horizontal trackpad swipe. */}
+      {
+}
       <section className="py-12 sm:py-16">
         {isLoading ? (
           <LoadingState variant="covers" count={5} label="Loading featured stories…" />
@@ -100,7 +100,7 @@ export function HomePage() {
         )}
       </section>
 
-      {/* Recently published */}
+      {}
       <section className="border-t border-border pt-10">
         <SectionHead
           overline="Newly set in type"
@@ -121,7 +121,7 @@ export function HomePage() {
         )}
       </section>
 
-      {/* Creators */}
+      {}
       <section className="mt-16 border-t border-border pt-10">
         <SectionHead
           overline="People"
@@ -138,7 +138,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Universes */}
+      {}
       <section className="mt-16 border-t border-border pt-10">
         <SectionHead
           overline="Worlds"

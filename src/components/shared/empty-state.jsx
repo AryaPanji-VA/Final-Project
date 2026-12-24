@@ -1,9 +1,5 @@
 import { cn } from "@/lib/utils";
 
-/**
- * EmptyState — a quiet printed notice between two rules, not a dashed box.
- * Optional `icon` and `action`; the copy carries the message.
- */
 export function EmptyState({ title, description, action, icon: Icon, className, children }) {
   return (
     <div className={cn("border-y border-border py-14 text-center", className)}>

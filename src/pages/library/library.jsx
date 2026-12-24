@@ -69,7 +69,7 @@ export function LibraryPage() {
         <LoadingState variant="rows" count={3} label="Loading your library…" />
       ) : (
         <>
-          {/* Continue reading — the primary section. */}
+          {}
           <section>
             <SectionHead overline="In progress" title="Continue reading" rule={false} />
 
@@ -122,7 +122,7 @@ export function LibraryPage() {
             )}
           </section>
 
-          {/* Bookmarks */}
+          {}
           <section className="mt-14">
             <SectionHead
               overline="Saved"
@@ -159,7 +159,7 @@ export function LibraryPage() {
             )}
           </section>
 
-          {/* Following */}
+          {}
           <section className="mt-14">
             <SectionHead
               overline="People"

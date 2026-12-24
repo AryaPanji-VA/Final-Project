@@ -86,7 +86,7 @@ export function CreationsPage() {
             <Stat value={totalWords.toLocaleString("en-GB")} label="Words written" />
           </StatRow>
 
-          {/* Drafts — the actionable list. */}
+          {}
           <section className="mt-12">
             <SectionHead
               overline="Unfinished"
@@ -135,7 +135,7 @@ export function CreationsPage() {
             )}
           </section>
 
-          {/* Published */}
+          {}
           <section className="mt-14">
             <SectionHead
               overline="Live"
@@ -177,7 +177,7 @@ export function CreationsPage() {
             )}
           </section>
 
-          {/* Universes + campaigns */}
+          {}
           <div className="mt-14 grid gap-12 lg:grid-cols-2">
             <section>
               <SectionHead

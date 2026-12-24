@@ -20,45 +20,9 @@ import { AccountMenu } from "@/components/shared/account-menu";
 
 const NAV_KEY = "lorekeeper_editor_nav";
 
-/**
- * EditorLayout — the writing shell (§7.8, §7.11).
- *
- * The workspace shell is built for browsing: a 248px sidebar, a 60px top bar,
- * then a page header before the content. That is ~330px of furniture above the
- * first line of a chapter. This shell is built for writing instead: nothing
- * between the viewport edge and the page.
- *
- * Layout, top to bottom:
- *   bar 1 (48px)  nav toggle · back · trail · status · save · publish
- *   bar 2 (40px)  the page's own controls (chapter number, format toolbar)
- *   the page      a 68ch column on paper — no card, no border, no shadow
- *
- * Both bars are sticky and together are `--editor-chrome` tall, so the page can
- * size itself against the chrome without guessing a pixel value.
- *
- * The index is closed by default: a writing session wants the screen. It has
- * two ways to be open, and they are different states on purpose:
- *   transient  opened from the toggle, remembered per route (`drawerPath`), so
- *              navigating closes it — it belongs to the route you opened it on
- *   pinned     the keeper said "always", persisted per device, survives reload
- * Below `lg` both are a drawer over the page with a scrim. From `lg` up an open
- * index is a real 248px column and the page narrows — a drawer covering the
- * text you are editing would be the wrong tool on a wide screen.
- *
- * Children reach the layout through context:
- *   title     the story name in the trail (truncates first)
- *   overline  what bar 2 leads with ("Chapter 03")
- *   meta      trail tail, or the word count while typing
- *   actions   bar 1, right side, after status
- *   status    a control rendered in bar 1 before the actions
- *   tools     bar 2, right side
- */
 export function EditorLayout() {
   const { pathname } = useLocation();
 
-  // A transient open remembers the route it happened on, so navigating closes
-  // it — the drawer belongs to the route you opened it from. A pinned open does
-  // not: the keeper asked for the index on every writing session, so it stays.
   const [drawerPath, setDrawerPath] = useState(null);
 
   const [isNavPinned, setIsNavPinned] = useState(
@@ -73,8 +37,6 @@ export function EditorLayout() {
     localStorage.setItem(NAV_KEY, isNavPinned ? "open" : "closed");
   }, [isNavPinned]);
 
-  // Escape closes the drawer for this route, and un-pins it: the keeper just
-  // said "not now", which is the same intent as closing a pinned index.
   function closeNav() {
     setDrawerPath(null);
     setIsNavPinned(false);
@@ -115,9 +77,7 @@ export function EditorLayout() {
         className={cn(
           "fixed inset-y-0 left-0 z-50 flex w-[248px] max-w-[82vw] flex-col border-r border-border bg-surface",
           "transition-transform duration-200 ease-[var(--ease-editorial)] motion-reduce:transition-none",
-          // On a wide screen the open index is a column, not a sheet: it takes
-          // its 248px out of the row and the page narrows. Only below lg is it
-          // an overlay with a scrim.
+
           isDrawerOpen
             ? "translate-x-0 lg:static lg:h-dvh lg:translate-x-0"
             : "-translate-x-full lg:hidden",
@@ -159,8 +119,8 @@ export function EditorLayout() {
           </NavGroup>
         </nav>
 
-        {/* Pinning is what makes the drawer optional: the keeper decides once,
-            per device, whether writing happens beside the index. */}
+        {
+}
         <div className="shrink-0 space-y-1 border-t border-border p-2">
           <Link
             to="/studio/writing/new"
@@ -183,7 +143,7 @@ export function EditorLayout() {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Bar 1 — where you are, how much you wrote, what happens next. */}
+        {}
         <div className="sticky top-0 z-40 border-b border-border bg-paper/95 backdrop-blur-[2px]">
           <div className="flex h-12 items-center gap-2 px-2 sm:px-4">
             <button
@@ -215,7 +175,7 @@ export function EditorLayout() {
           </div>
         </div>
 
-        {/* Bar 2 — the page's own controls, immediately above the page. */}
+        {}
         <div className="sticky top-[49px] z-30 border-b border-border bg-paper/95 backdrop-blur-[2px]">
           <div className="flex h-10 items-center gap-3 px-4 sm:px-6 lg:px-10">
             {chrome.overline ? (
@@ -226,9 +186,9 @@ export function EditorLayout() {
           </div>
         </div>
 
-        {/* The page. Full-bleed surface, a measured column inside it: the
-            writing area is as wide as the screen, the text is as wide as it
-            should be read. `pb-24` is breathing room, not a footer. */}
+        {
+
+}
         <main id="main" className="flex-1">
           <div key={pathname} className="page-enter mx-auto w-full max-w-[68ch] px-5 pb-24 pt-10 sm:px-8 sm:pt-12">
             <Outlet context={{ setChrome }} />
@@ -239,11 +199,6 @@ export function EditorLayout() {
   );
 }
 
-/**
- * The trail: `Story name / Chapter 03`. The story name is the only part that
- * may shrink, so a long title truncates before the chapter number does — the
- * number is the piece you navigate by.
- */
 function EditorTrail({ title, meta }) {
   return (
     <nav aria-label="Breadcrumb" className="min-w-0 flex-1">

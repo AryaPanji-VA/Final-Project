@@ -19,30 +19,10 @@ import { ErrorState } from "@/components/shared/error-state";
 import { DraftRecoveryDialog, UnsavedChangesDialog } from "@/components/shared/editor-guard-dialogs";
 import { Button } from "@/components/ui/button";
 
-/** Autosave fires 1.5s after the last keystroke (§1.2.1). */
 const AUTOSAVE_DELAY = 1500;
 
-/** The local draft fires well before that — it is the crash net (§1.2.3). */
 const DRAFT_DELAY = 400;
 
-/**
- * ChapterEditorPage — the writing surface (§7.8, §1).
- *
- * Rendered inside EditorLayout, so the page owns no header and no card: the
- * title is the first line of the document and the body is the rest of it.
- * Everything that used to sit above the canvas lives in the layout's two bars,
- * published upward through `setChrome`.
- *
- * Phase 1 adds the safety net:
- *   - `isDirty` is derived by comparing the editor's text against the last
- *     persisted snapshot. It is not a state of its own: a flag can be left
- *     stuck on by one missed call site, a comparison cannot.
- *   - autosave fires 1.5s after the last keystroke.
- *   - a local draft is written 400ms after the last keystroke, so a crash or a
- *     killed tab is recoverable even though autosave never ran.
- *   - leaving with unsaved work is blocked: `beforeunload` for the tab,
- *     `useBlocker` for in-app navigation.
- */
 export function ChapterEditorPage() {
   const { storyId, chapterId } = useParams();
   const navigate = useNavigate();
@@ -60,10 +40,8 @@ export function ChapterEditorPage() {
   const [status, setStatus] = useState("draft");
   const [content, setContent] = useState("");
 
-  /** The last persisted values. Everything "unsaved" is measured against this. */
   const [saved, setSaved] = useState({ title: "", status: "draft", content: "" });
 
-  /** A local draft found on load, offered once. */
   const [pendingDraft, setPendingDraft] = useState(null);
 
   const textareaRef = useRef(null);
@@ -92,8 +70,6 @@ export function ChapterEditorPage() {
         setContent(snapshot.content);
         setSaved(snapshot);
 
-        // A draft that differs from the saved chapter means work was written
-        // and never reached the service. Offer it before anything overwrites it.
         const draft = readDraft(chapterId);
         if (draft && draft.content !== snapshot.content) setPendingDraft(draft);
       })
@@ -116,18 +92,11 @@ export function ChapterEditorPage() {
   const words = content.split(/\s+/).filter(Boolean).length;
   const index = chapter ? String(chapter.index).padStart(2, "0") : "00";
 
-  /** The newest editor values, readable from timers and event listeners. */
   const latest = useRef({ title, status, content });
   useEffect(() => {
     latest.current = { title, status, content };
   });
 
-  /**
-   * Save the current text. `useCallback` keeps one identity for as long as the
-   * chapter does — it reads the values from `latest`, so it never needs to be
-   * rebuilt per keystroke. A function whose identity changed on every keystroke
-   * would restart the autosave timer forever and it would never fire.
-   */
   const save = useCallback(async () => {
     const snapshot = latest.current;
 
@@ -139,11 +108,11 @@ export function ChapterEditorPage() {
       setChapter(updated);
       setSaved(snapshot);
       setSavedAt(new Date());
-      // Saved for real: the local draft has nothing left to protect.
+
       clearDraft(chapterId);
     } catch (error) {
       setServerError(error.message ?? "The chapter could not be saved.");
-      // The draft is now the only copy of this text — keep it.
+
       writeDraft(chapterId, snapshot);
       throw error;
     } finally {
@@ -153,14 +122,12 @@ export function ChapterEditorPage() {
 
   useAutosave({
     signature: `${title}\u0000${status}\u0000${content}`,
-    // Not while a recovery offer is open: saving would overwrite the draft the
-    // writer is being asked about.
+
     enabled: isDirty && !isSaving && !pendingDraft,
     onSave: save,
     delay: AUTOSAVE_DELAY,
   });
 
-  // Local draft, earlier than autosave: this is the copy that survives a crash.
   useEffect(() => {
     if (!isDirty) return undefined;
 
@@ -168,8 +135,6 @@ export function ChapterEditorPage() {
     return () => clearTimeout(timer);
   }, [chapterId, isDirty, title, status, content]);
 
-  // Tab close. The draft is flushed synchronously first, so the confirmation
-  // prompt cannot cost the last few hundred milliseconds of typing.
   useEffect(() => {
     if (!isDirty) return undefined;
 
@@ -183,9 +148,6 @@ export function ChapterEditorPage() {
     return () => window.removeEventListener("beforeunload", onBeforeUnload);
   }, [chapterId, isDirty]);
 
-  // In-app navigation. The function form re-reads `isDirty` on every attempt,
-  // so the guard switches itself off the moment autosave catches up. Needs a
-  // data router — see the note in app-routes.jsx.
   const shouldBlock = useCallback(
     ({ currentLocation, nextLocation }) =>
       isDirty && currentLocation.pathname !== nextLocation.pathname,
@@ -247,18 +209,15 @@ export function ChapterEditorPage() {
     }
   }
 
-  /** Handlers read through a ref: the chrome effect must not depend on them. */
   const handlers = useRef({ save, saveAndPublish, wrap, prefixLine });
   useEffect(() => {
     handlers.current = { save, saveAndPublish, wrap, prefixLine };
   });
 
-  // Publish the page's controls into the shell's two bars.
   useEffect(() => {
     setChrome({
       title: story?.title ?? "",
-      // Nothing in the bars claims a position until the chapter has loaded —
-      // a trail reading "Ch. 00" for a moment is worse than an empty one.
+
       meta: chapter ? `Ch. ${index}` : "",
       overline: chapter ? `Chapter ${index}` : "",
       status: (
@@ -379,7 +338,7 @@ export function ChapterEditorPage() {
         }}
         className="flex flex-col"
       >
-        {/* The title is the first line of the page, not a field above it. */}
+        {}
         <input
           value={title}
           onChange={(event) => setTitle(event.target.value)}
@@ -437,8 +396,7 @@ export function ChapterEditorPage() {
         onStay={() => blocker.reset?.()}
         onDiscard={() => {
           clearDraft(chapterId);
-          // Match the editor to what is stored, so the guard lets this
-          // navigation through on the next attempt.
+
           setSaved({ title, status, content });
           blocker.proceed?.();
         }}
@@ -446,7 +404,7 @@ export function ChapterEditorPage() {
           try {
             await save();
           } catch {
-            // The dialog stays open with the error line visible above it.
+
             return;
           }
           blocker.proceed?.();
@@ -456,11 +414,6 @@ export function ChapterEditorPage() {
   );
 }
 
-/**
- * The save line (§1.3): a 6px dot and a short phrase, announced politely.
- * A local draft outranks everything else — it is the one state the writer may
- * still need to act on.
- */
 function SaveStatus({ isSaving, isDirty, savedAt, hasDraft, onOpenDraft }) {
   if (hasDraft) {
     return (
@@ -494,7 +447,6 @@ function SaveStatus({ isSaving, isDirty, savedAt, hasDraft, onOpenDraft }) {
   );
 }
 
-/** One toolbar control. 40px on touch, 32px on pointer. */
 function ToolButton({ onClick, label, children }) {
   return (
     <button

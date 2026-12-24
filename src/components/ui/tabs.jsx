@@ -1,9 +1,5 @@
 import { cn } from "@/lib/utils";
 
-/**
- * Tabs — underline tabs with a sliding ink rule. The indicator is a 2px bar
- * that sits under the active label; §8 calls for a 150ms translate.
- */
 export function Tabs({ className, children, ...props }) {
   return (
     <div
@@ -42,10 +38,6 @@ export function Tab({ active = false, className, children, ...props }) {
   );
 }
 
-/**
- * SegmentedControl — boxed, joined segments like a printed form's choice row.
- * Used for view toggles and reading settings.
- */
 export function SegmentedControl({ value, onChange, options, label, className }) {
   return (
     <div

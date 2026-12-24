@@ -50,8 +50,6 @@ export function ProfilePage() {
   const publicCount = universes.filter((universe) => universe.visibility === "public").length;
   const totalEntries = universes.reduce((sum, universe) => sum + universe.entries, 0);
 
-  // Frontend-only: the name is written to local storage and to the auth
-  // context, so the header updates immediately without a reload.
   async function handleSave(event) {
     event.preventDefault();
     if (!name.trim()) return;

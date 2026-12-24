@@ -4,11 +4,6 @@ import { cn, formatRelativeDate } from "@/lib/utils";
 import { StoryCover } from "@/components/shared/story-cover";
 import { StatusBadge } from "@/components/ui/badge";
 
-/**
- * StoryCard — cover-led. The cover carries the weight; the meta sits directly
- * on the paper underneath. No container box, which is what keeps a grid of
- * these from reading as a dashboard (§12: no excessive card containers).
- */
 export function StoryCard({ story, className, size = "md", showStatus = false }) {
   const coverSize = size === "sm" ? "sm" : "md";
 
@@ -64,10 +59,6 @@ export function StoryCard({ story, className, size = "md", showStatus = false })
   );
 }
 
-/**
- * StoryRow — the horizontal variant. Used in the library, creator pages and
- * anywhere a cover grid would be too heavy.
- */
 export function StoryRow({ story, className, trailing }) {
   return (
     <article className={cn("group flex items-start gap-4 py-4", className)}>

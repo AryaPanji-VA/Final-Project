@@ -18,10 +18,6 @@ function DialogOverlay({ className, ...props }) {
   );
 }
 
-/**
- * DialogContent — a sheet of paper laid on the page. Square corners, hairline
- * border, no blur or glow. `size` sets the measure: sm 440, default 560, lg 720.
- */
 function DialogContent({ className, children, showClose = true, size = "default", ...props }) {
   const widths = {
     sm: "max-w-[440px]",

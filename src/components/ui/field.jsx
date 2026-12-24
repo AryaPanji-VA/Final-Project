@@ -2,11 +2,6 @@ import { Children, cloneElement, isValidElement, useId } from "react";
 
 import { cn } from "@/lib/utils";
 
-/**
- * Form field: label → control (6px) → hint/error (4px).
- * Clones a single child element to wire `aria-describedby`, so the message is
- * announced with the control. Errors get role="alert".
- */
 function Field({
   label,
   htmlFor,

@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-/** The six categories the encyclopedia organises entries into. */
 export const LORE_CATEGORIES = [
   "Character",
   "Location",
@@ -10,7 +9,6 @@ export const LORE_CATEGORIES = [
   "Event",
 ];
 
-/** Legend is deliberately non-canonical: a story the world tells about itself. */
 export const CANON_STATUSES = [
   { value: "canon", label: "Canon — established" },
   { value: "draft", label: "Draft — not yet settled" },

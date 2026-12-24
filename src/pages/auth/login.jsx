@@ -11,11 +11,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Field } from "@/components/ui/field";
 
-/**
- * LoginPage — set like a title page: overline, serif statement, standfirst,
- * hairline, then the form. The split screen in AuthLayout supplies the frame,
- * so the form needs no card of its own.
- */
 export function LoginPage() {
   const { loginSuccess } = useAuth();
   const navigate = useNavigate();

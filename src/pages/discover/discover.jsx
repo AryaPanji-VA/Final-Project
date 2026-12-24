@@ -66,8 +66,6 @@ export function DiscoverPage() {
     return [...counts.entries()].sort((a, b) => b[1] - a[1]);
   }, [stories]);
 
-  // The featured band shows the most-read story that the data marks featured,
-  // falling back to the most-read overall so the slot is never empty.
   const featured = useMemo(() => {
     const flagged = stories.find((story) => story.featured);
     if (flagged) return flagged;
@@ -143,7 +141,7 @@ export function DiscoverPage() {
         }
       />
 
-      {/* Featured — one story given the width it deserves, before the grid. */}
+      {}
       {!isLoading && !error && featured ? (
         <section aria-labelledby="featured-heading" className="mt-10 border-y border-border py-8">
           <div className="grid gap-8 sm:grid-cols-[180px_1fr] sm:items-start sm:gap-10 lg:grid-cols-[220px_1fr]">

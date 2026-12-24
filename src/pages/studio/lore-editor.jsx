@@ -14,13 +14,6 @@ import { Input, Select, Textarea } from "@/components/ui/input";
 import { Field } from "@/components/ui/field";
 import { Overline } from "@/components/ui/card";
 
-/**
- * LoreEditorPage — write one encyclopedia entry (§9.7).
- *
- * A single 720px column: title, category + canon, summary, then a long-form
- * body with a markdown-lite toolbar and a tag chip field. The footer carries
- * the save state, because that is the thing a writer checks.
- */
 export function LoreEditorPage() {
   const { universeId, loreId } = useParams();
   const navigate = useNavigate();
@@ -218,9 +211,9 @@ export function LoreEditorPage() {
             />
           </Field>
 
-          {/* The body needs its own label + toolbar, so it is not a Field:
-              Field clones the id onto a single child, and this child is a
-              wrapper containing both the toolbar and the textarea. */}
+          {
+
+}
           <div className="flex flex-col">
             <label
               htmlFor="loreContent"
@@ -274,7 +267,7 @@ export function LoreEditorPage() {
             ) : null}
           </div>
 
-          {/* Tags */}
+          {}
           <div>
             <p className="mb-1.5 text-[12.5px] font-medium text-ink">
               Tags

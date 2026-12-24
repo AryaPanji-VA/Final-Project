@@ -5,7 +5,6 @@ export function cn(...inputs) {
   return twMerge(clsx(inputs));
 }
 
-/** "AM" from "Aethermoor", "SG" from "Salt & Glass"; "U" when empty. */
 export function getInitials(name, max = 2) {
   if (!name) return "U";
 
@@ -17,7 +16,6 @@ export function getInitials(name, max = 2) {
     .join("");
 }
 
-/** "today", "yesterday", "3 days ago", "last week", … for card meta. */
 export function formatRelativeDate(value) {
   if (!value) return "never";
 
@@ -45,7 +43,6 @@ export function formatRelativeDate(value) {
   });
 }
 
-/** "20 Nov 2026" — for list and table meta. */
 export function formatDate(value) {
   if (!value) return "—";
 
@@ -59,7 +56,6 @@ export function formatDate(value) {
   });
 }
 
-/** "12:04" — save stamps. */
 export function formatTime(value = new Date()) {
   const date = value instanceof Date ? value : new Date(value);
   return date.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
@@ -69,7 +65,6 @@ export function pluralize(count, singular, plural = `${singular}s`) {
   return `${count} ${count === 1 ? singular : plural}`;
 }
 
-/** Fire-and-forget JSON download, used by Settings → Export archive. */
 export function downloadJson(filename, data) {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);

@@ -2,10 +2,6 @@ import { Link } from "react-router";
 
 import { cn, getInitials } from "@/lib/utils";
 
-/**
- * CreatorCard — typographic portrait: initials in a hairline frame instead of
- * a photograph, which keeps a creator grid editorial rather than social-app.
- */
 export function CreatorCard({ creator, className, compact = false }) {
   return (
     <Link

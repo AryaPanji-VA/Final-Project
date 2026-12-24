@@ -4,11 +4,6 @@ import { Link } from "react-router";
 import { cn } from "@/lib/utils";
 import { useClickOutside } from "@/hooks/use-click-outside";
 
-/**
- * Dependency-free dropdown: trigger render-prop + conditional panel.
- * Closes on outside pointer-down, Escape, and item selection.
- * Panel motion is a clip reveal (see .menu-panel), not an opacity fade.
- */
 export function Dropdown({ trigger, children, align = "start", className, panelClassName }) {
   const [isOpen, setIsOpen] = useState(false);
   const ref = useClickOutside(() => setIsOpen(false), isOpen);
@@ -52,10 +47,6 @@ const itemClass = (destructive, className) =>
     className,
   );
 
-/**
- * DropdownItem — a menu row. Pass `to` for a real link (so the item keeps its
- * href and middle-click works), otherwise it renders a button.
- */
 export function DropdownItem({
   icon: Icon,
   destructive = false,

@@ -30,7 +30,6 @@ export function StoryDetailPage() {
         if (!active) return;
         if (!data) throw new Error("This story is not in the archive.");
 
-        // Bookmarks are keyed by story id, not slug — resolve the story first.
         const [bookmarked, siblings] = await Promise.all([
           libraryService.isBookmarked(data.id),
           data.authorId ? storyService.listByAuthor(data.authorId) : Promise.resolve([]),
@@ -89,8 +88,8 @@ export function StoryDetailPage() {
 
   return (
     <article className="pb-16">
-      {/* Masthead: cover plate on the left, editorial detail on the right.
-          The wash ties this page to the public editorial headers. */}
+      {
+}
       <header className="ink-wash border-b border-border py-10 sm:py-14">
         <div className="grid gap-10 lg:grid-cols-[300px_1fr] lg:gap-14">
           <div className="mx-auto w-full max-w-[240px] lg:mx-0 lg:max-w-none">
@@ -209,7 +208,7 @@ export function StoryDetailPage() {
       </header>
 
       <div className="grid gap-12 pt-10 lg:grid-cols-[1fr_280px] lg:gap-16">
-        {/* Chapter list */}
+        {}
         <section aria-labelledby="chapters-heading">
           <div className="flex items-baseline justify-between gap-4 border-b border-border pb-3">
             <h2 id="chapters-heading" className="type-section text-[23px] text-ink">
@@ -280,7 +279,7 @@ export function StoryDetailPage() {
           )}
         </section>
 
-        {/* Sidebar: author + universe + tags */}
+        {}
         <aside className="space-y-8">
           <div className="border-t border-border pt-4">
             <p className="overline text-ink-faint">Author</p>
@@ -332,7 +331,7 @@ export function StoryDetailPage() {
         </aside>
       </div>
 
-      {/* More by the author */}
+      {}
       {moreByAuthor.length > 0 ? (
         <section className="mt-16 border-t border-border pt-10">
           <h2 className="type-section text-[23px] text-ink">

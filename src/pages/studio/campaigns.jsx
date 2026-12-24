@@ -34,14 +34,6 @@ const QUEST_STATUS = {
   unstarted: "outline",
 };
 
-/**
- * CampaignsPage — the RPG Studio (§9.8).
- *
- * A game master's workspace, not a virtual tabletop: a campaign index on the
- * left, and the selected campaign's setting, quest board, cast and session log
- * on the right. Read-only beyond campaign creation, which is wired to the mock
- * service and honestly labelled as session-scoped.
- */
 export function CampaignsPage() {
   const [campaigns, setCampaigns] = useState([]);
   const [universes, setUniverses] = useState([]);
@@ -225,7 +217,7 @@ export function CampaignsPage() {
         />
       ) : (
         <div className="grid gap-10 lg:grid-cols-[260px_1fr] lg:gap-14">
-          {/* Campaign index */}
+          {}
           <nav aria-label="Campaigns" className="min-w-0">
             <Overline className="border-b border-border pb-2">Campaigns</Overline>
 
@@ -265,7 +257,7 @@ export function CampaignsPage() {
             </p>
           </nav>
 
-          {/* Selected campaign */}
+          {}
           {selected ? (
             <article className="min-w-0">
               <header className="border-b border-border pb-5">
@@ -302,7 +294,7 @@ export function CampaignsPage() {
                 </p>
               </header>
 
-              {/* Quest board */}
+              {}
               <section className="mt-8">
                 <SectionHead overline="Board" title="Quests" rule={false} />
 
@@ -324,7 +316,7 @@ export function CampaignsPage() {
                 )}
               </section>
 
-              {/* Cast */}
+              {}
               <section className="mt-12">
                 <SectionHead overline="Cast" title="NPCs" rule={false} />
 
@@ -352,7 +344,7 @@ export function CampaignsPage() {
                 )}
               </section>
 
-              {/* Session log */}
+              {}
               <section className="mt-12">
                 <SectionHead overline="Log" title="Session notes" rule={false} />
 

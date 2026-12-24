@@ -12,10 +12,6 @@ import { SectionHead } from "@/components/shared/section-head";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/badge";
 
-/**
- * WritingStudioPage — the story list for the writing half of the studio.
- * The editor itself lives at /studio/writing/:storyId.
- */
 export function WritingStudioPage() {
   const [stories, setStories] = useState([]);
   const [isLoading, setIsLoading] = useState(true);

@@ -7,14 +7,6 @@ import { cn } from "@/lib/utils";
 const THEME_KEY = "lorekeeper_reader_theme";
 const SIZE_KEY = "lorekeeper_reader_size";
 
-/**
- * ImmersiveLayout — the reader (§7.5).
- *
- * Minimal chrome, a 760px text column, and a settings panel for theme and type
- * size. The chrome hides on scroll-down so the page is text. This is the only
- * place the Parchment (light) theme exists: the rest of the product stays
- * obsidian, because long-form reading is the one task that may want paper.
- */
 export function ImmersiveLayout() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -24,7 +16,6 @@ export function ImmersiveLayout() {
   const [theme, setTheme] = useState(() => localStorage.getItem(THEME_KEY) ?? "obsidian");
   const [size, setSize] = useState(() => Number(localStorage.getItem(SIZE_KEY)) || 100);
 
-  // Reader theme is scoped to this layout, so it is applied and cleaned up here.
   useEffect(() => {
     const root = document.documentElement;
     if (theme === "parchment") root.dataset.theme = "parchment";
@@ -41,7 +32,6 @@ export function ImmersiveLayout() {
     localStorage.setItem(SIZE_KEY, String(size));
   }, [size]);
 
-  // Hide the top bar while reading downward, restore on scroll up.
   useEffect(() => {
     let last = window.scrollY;
 
@@ -198,7 +188,6 @@ export function ImmersiveLayout() {
   );
 }
 
-/** Applies the reader's type-size preference to the chapter body. */
 export function ReaderBody({ children }) {
   return (
     <div

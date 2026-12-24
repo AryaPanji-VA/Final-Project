@@ -3,7 +3,6 @@ import { ChevronDown, Search } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
-/* 44px on mobile for touch, 40px from sm up. */
 const field =
   "w-full rounded-[3px] border bg-surface text-[14px] text-ink transition-[border-color,box-shadow] duration-[130ms] ease-[var(--ease-editorial)] placeholder:text-ink-faint focus-visible:outline-none focus-visible:border-arcane-bright focus-visible:ring-1 focus-visible:ring-arcane-bright/25 disabled:cursor-not-allowed disabled:bg-paper-muted disabled:text-ink-faint";
 
@@ -38,7 +37,6 @@ const Textarea = forwardRef(function Textarea({ className, rows = 5, invalid = f
   );
 });
 
-/** Native select, styled to match Input — keeps mobile pickers and RHF registration. */
 const Select = forwardRef(function Select({ className, invalid = false, children, ...props }, ref) {
   return (
     <div className="relative">

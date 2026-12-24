@@ -12,11 +12,6 @@ import { Input, Select, Textarea } from "@/components/ui/input";
 import { Field } from "@/components/ui/field";
 import { Overline } from "@/components/ui/card";
 
-/**
- * CreateUniversePage — a single 720px column, the way a printed form is set:
- * label above control, one idea per field, the description last because it is
- * the only field that asks the writer to think.
- */
 export function CreateUniversePage() {
   const navigate = useNavigate();
   const [serverError, setServerError] = useState(null);

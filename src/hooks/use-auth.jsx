@@ -9,7 +9,6 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(getCurrentUser());
   const [token, setToken] = useState(getToken());
 
-  // Keep auth state in sync when storage changes (e.g. logout in another tab).
   useEffect(() => {
     function syncFromStorage() {
       setToken(getToken());
@@ -25,10 +24,6 @@ export function AuthProvider({ children }) {
     setUser(newUser);
   }
 
-  /**
-   * Local-only profile update. There is no user endpoint yet, so the change is
-   * written to storage and to context in one step — no reload required.
-   */
   function updateProfile(values) {
     setUser((current) => {
       if (!current) return current;

@@ -1,9 +1,5 @@
 import { useEffect, useRef } from "react";
 
-/**
- * Closes a floating panel on outside pointer-down or Escape.
- * Returns a ref to attach to the wrapper element.
- */
 export function useClickOutside(handler, enabled = true) {
   const ref = useRef(null);
   const handlerRef = useRef(handler);

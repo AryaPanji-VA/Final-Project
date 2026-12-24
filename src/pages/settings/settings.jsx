@@ -58,7 +58,6 @@ export function SettingsPage() {
     };
   }, []);
 
-  // Reflect the preference on <html> so the global CSS rule applies.
   useEffect(() => {
     document.documentElement.dataset.reduceMotion = String(reduceMotion);
     localStorage.setItem(MOTION_KEY, String(reduceMotion));

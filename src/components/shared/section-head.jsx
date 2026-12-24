@@ -2,14 +2,6 @@ import { Link } from "react-router";
 
 import { cn } from "@/lib/utils";
 
-/**
- * SectionHead — the editorial section divider (§1.2).
- *
- * Overline in brass, a Cormorant title, an optional standfirst and action,
- * sitting above a hairline with a brass tick at its centre. The tick is the
- * page's one ornament; it is what makes a run of sections read as a printed
- * sequence rather than a stack of blocks.
- */
 export function SectionHead({
   overline,
   title,
@@ -50,13 +42,6 @@ export function SectionHead({
   );
 }
 
-/**
- * EditorialHeader — the masthead for public pages (§7.1).
- *
- * A display statement, a standfirst, a meta row and optional actions, set over
- * an ink wash so the top of a public page is the one lit place on it. The
- * composition is a publication cover, not a SaaS banner.
- */
 export function EditorialHeader({
   overline,
   title,
@@ -124,7 +109,6 @@ export function EditorialHeader({
   );
 }
 
-/** Inline editorial link, arcane with a hover underline. */
 export function EditorialLink({ to, children, className, ...props }) {
   return (
     <Link
@@ -140,7 +124,6 @@ export function EditorialLink({ to, children, className, ...props }) {
   );
 }
 
-/** "See all →" link used at the end of a collection. */
 export function MoreLink({ to, children = "See all", className }) {
   return (
     <Link

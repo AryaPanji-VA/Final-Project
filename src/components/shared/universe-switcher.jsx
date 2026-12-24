@@ -6,14 +6,6 @@ import { universeService } from "@/services/mock-api";
 import { cn, getInitials } from "@/lib/utils";
 import { Dropdown, DropdownItem, DropdownLabel, DropdownSeparator } from "@/components/ui/dropdown";
 
-/**
- * UniverseSwitcher — the sidebar's world context (§5).
- *
- * Only rendered when the route is inside a universe; it names the world you are
- * editing and lets you jump to another without going back through the index.
- * The id comes from the URL, so the switcher never disagrees with the page.
- * On the tablet rail it collapses to the world's initials.
- */
 export function UniverseSwitcher({ className }) {
   const { pathname } = useLocation();
   const [universes, setUniverses] = useState([]);

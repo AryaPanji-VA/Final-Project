@@ -1,12 +1,5 @@
 import { cn } from "@/lib/utils";
 
-/**
- * StatRow — editorial figures: a Newsreader number over an overline label,
- * separated by rules. Never a KPI tile (§1.2).
- *
- * The figures are brass: on an obsidian ground they read as engraved plate
- * numbers rather than dashboard metrics.
- */
 export function StatRow({ children, className, columns = 3 }) {
   return (
     <div

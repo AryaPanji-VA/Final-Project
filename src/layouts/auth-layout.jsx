@@ -1,25 +1,17 @@
 import { NavLink } from "react-router";
 import { BookMarked } from "lucide-react";
 
-/**
- * AuthLayout — the archive's door (§7.14).
- *
- * Left: a wine-dark masthead with a survey rule grid, a display statement, and
- * an epigraph under a brass rule — the mood of the product before the form asks
- * for anything. Right: the form, set as a title page. Below lg the panel is
- * dropped and the form takes the full width.
- */
 export function AuthLayout({ children }) {
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
       <section className="relative hidden flex-col justify-between overflow-hidden border-r border-crimson/30 bg-parchment p-12 lg:flex xl:p-16">
-        {/* Survey grid — the same rule geometry as a universe plate. */}
+        {}
         <span aria-hidden="true" className="absolute inset-y-0 left-[28%] w-px bg-brass/15" />
         <span aria-hidden="true" className="absolute inset-y-0 left-[72%] w-px bg-brass/15" />
         <span aria-hidden="true" className="absolute inset-x-0 top-[32%] h-px bg-brass/15" />
         <span aria-hidden="true" className="absolute inset-x-0 bottom-[24%] h-px bg-brass/15" />
 
-        {/* One soft bloom, so the panel is lit from the top-left. */}
+        {}
         <span
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"

@@ -8,13 +8,6 @@ import { LoadingState } from "@/components/shared/loading-state";
 import { ErrorState } from "@/components/shared/error-state";
 import { Button } from "@/components/ui/button";
 
-/**
- * StoryReaderPage — the immersive reading experience (§9.4).
- *
- * Rendered inside ImmersiveLayout: no site nav, a 760px column, optional
- * Archive Dark. Reading progress is measured against the article element and
- * written back to the library so "continue reading" works.
- */
 export function StoryReaderPage() {
   const { slug, chapterId } = useParams();
 
@@ -55,7 +48,6 @@ export function StoryReaderPage() {
     };
   }, [slug, chapterId]);
 
-  // Bookmark state is per story, not per chapter.
   useEffect(() => {
     if (!story) return;
     let active = true;
@@ -67,12 +59,10 @@ export function StoryReaderPage() {
     };
   }, [story]);
 
-  // Scroll to top on chapter change — the reader always starts at the top.
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
   }, [chapterId]);
 
-  // Track reading progress and persist it (throttled to whole percents).
   useEffect(() => {
     if (!story || !chapter) return undefined;
 
@@ -128,7 +118,7 @@ export function StoryReaderPage() {
 
   return (
     <>
-      {/* Progress rule pinned under the chrome. */}
+      {}
       <div
         aria-hidden="true"
         className="fixed inset-x-0 top-0 z-50 h-px bg-transparent"
@@ -171,8 +161,8 @@ export function StoryReaderPage() {
           </p>
         </header>
 
-        {/* `.reading` carries the measure, the drop cap and the type scale
-            (var(--reader-scale), set by the immersive layout's size control). */}
+        {
+}
         <div className="reading mt-10">
           {chapter.content.split("\n\n").map((paragraph, position) => (
             <p key={position}>{paragraph}</p>
@@ -237,7 +227,7 @@ export function StoryReaderPage() {
           </nav>
         ) : null}
 
-        {/* Chapter navigation */}
+        {}
         <nav aria-label="Chapter navigation" className="mt-10 grid gap-3 sm:grid-cols-2">
           {previous ? (
             <Link

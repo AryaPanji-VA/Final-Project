@@ -122,8 +122,7 @@ export function StoryEditorPage() {
       const payload = {
         ...values,
         universeId: values.universeId || null,
-        // Keep the original publication date if there is one; otherwise stamp
-        // today, so a newly published story sorts correctly in "recent".
+
         publishedAt:
           values.status === "published"
             ? (story?.publishedAt ?? new Date().toISOString().slice(0, 10))
@@ -185,7 +184,7 @@ export function StoryEditorPage() {
       />
 
       <div className="grid gap-12 lg:grid-cols-[1fr_320px] lg:gap-14">
-        {/* Metadata form */}
+        {}
         <form onSubmit={handleSubmit(onSubmit)} noValidate className="max-w-[620px]">
           <div className="space-y-5">
             <Field label="Title" htmlFor="title" error={errors.title?.message}>
@@ -290,7 +289,7 @@ export function StoryEditorPage() {
           </div>
         </form>
 
-        {/* Chapter list */}
+        {}
         <aside>
           <Overline className="border-b border-border pb-2">Chapters</Overline>
 

@@ -3,15 +3,6 @@ import { ChevronLeft } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
-/**
- * PageHeader — workspace pages (§7).
- *
- * Overline in brass → page title + actions → standfirst, closed by a hairline
- * with a brass tick. A workspace page is a tool, so its H1 is Inter semibold
- * (`type-ui-title`): it scans fast and never competes with a literary surface.
- * The tick is the archive's section mark: it appears at the top of a workspace
- * page and nowhere else on it.
- */
 export function PageHeader({ overline, title, description, actions, backTo, backLabel, className }) {
   return (
     <header className={cn("mb-8 border-b border-border pb-6", className)}>

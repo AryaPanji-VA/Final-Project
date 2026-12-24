@@ -18,13 +18,6 @@ const SORTS = [
   { value: "alpha", label: "A–Z" },
 ];
 
-/**
- * WorldsPage — the universe index for the worldbuilding workspace.
- *
- * A ruled list, not a card grid: the name, the genre stamp and the counts sit
- * on one line so a keeper can scan five worlds without scrolling. Creation
- * lives on its own page, because it asks for thought.
- */
 export function WorldsPage() {
   const [universes, setUniverses] = useState([]);
   const [isLoading, setIsLoading] = useState(true);

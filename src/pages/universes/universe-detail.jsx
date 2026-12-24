@@ -74,9 +74,9 @@ export function UniverseDetailPage() {
 
   return (
     <>
-      {/* Cover strip — a 240px cartographic plate, not a full-bleed hero.
-          There is no key art in this build, so the plate is drawn: a tone
-          field, a survey grid, the world's initials, and the genre stamp. */}
+      {
+
+}
       <section className="mt-8 border border-border">
         <div className="relative flex h-[180px] items-center justify-center overflow-hidden bg-paper-muted sm:h-[220px] lg:h-[240px]">
           <span aria-hidden="true" className="absolute inset-y-0 left-[22%] w-px bg-ink/10" />
@@ -152,7 +152,7 @@ export function UniverseDetailPage() {
         </StatRow>
       </div>
 
-      {/* Quick navigation — three places to keep working on the world. */}
+      {}
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
         {[
           {
@@ -191,7 +191,7 @@ export function UniverseDetailPage() {
         ))}
       </div>
 
-      {/* Lore, grouped by category — an index, not a card grid. */}
+      {}
       <section className="mt-14">
         <SectionHead
           overline="Encyclopedia"
@@ -232,7 +232,7 @@ export function UniverseDetailPage() {
         )}
       </section>
 
-      {/* Timeline highlights */}
+      {}
       {events.length > 0 ? (
         <section className="mt-16">
           <SectionHead
@@ -261,7 +261,7 @@ export function UniverseDetailPage() {
         </section>
       ) : null}
 
-      {/* Linked stories */}
+      {}
       {universe.stories.length > 0 ? (
         <section className="mt-16">
           <SectionHead
@@ -278,7 +278,7 @@ export function UniverseDetailPage() {
         </section>
       ) : null}
 
-      {/* Linked campaigns — scope note, not fake functionality. */}
+      {}
       {universe.campaigns.length > 0 ? (
         <section className="mt-16">
           <SectionHead

@@ -2,11 +2,6 @@ import { cva } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
-/**
- * Card — a hairline-framed sheet (§6.4). Near-square (4px), no shadow.
- * §1.2 warns against excessive containers, so `plain` (no frame) and `frame`
- * (hairline only) exist for editorial sections that should not read as boxes.
- */
 const cardVariants = cva("rounded-[4px] text-ink", {
   variants: {
     variant: {
@@ -14,7 +9,7 @@ const cardVariants = cva("rounded-[4px] text-ink", {
       frame: "border border-border",
       plain: "",
       sunken: "border border-border bg-paper-muted",
-      // The wine panel: the one lit surface in an editorial composition.
+
       wine: "border border-crimson/35 bg-parchment",
       ink: "border border-ink bg-ink text-paper",
       dashed: "border border-dashed border-border-strong",
@@ -52,7 +47,6 @@ function CardFooter({ className, ...props }) {
   return <div className={cn("flex items-center gap-3 p-5 pt-0", className)} {...props} />;
 }
 
-/** Uppercase micro-caps label: section overlines, metadata keys, folios. */
 function Overline({ className, as: Comp = "p", ...props }) {
   return (
     <Comp

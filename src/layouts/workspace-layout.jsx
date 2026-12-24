@@ -23,22 +23,9 @@ import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { UniverseSwitcher } from "@/components/shared/universe-switcher";
 import { SearchDialog } from "@/components/shared/search-dialog";
 
-/**
- * WorkspaceLayout — the working shell (§5, §7.1, §9).
- *
- * Three sidebar states:
- *   < 768px  drawer over the page, opened from the top bar
- *   768–1023 a 64px icon rail, labels hidden, names in title attributes
- *   ≥ 1024   the full 248px sidebar with grouped destinations
- *
- * The universe switcher and the WORLD BUILDING group only exist inside a
- * universe; the group is hidden rather than disabled when there is no world
- * in context.
- */
 export function WorkspaceLayout() {
   const { pathname } = useLocation();
 
-  // The drawer remembers the route it was opened on, so navigating closes it.
   const [drawerPath, setDrawerPath] = useState(null);
   const isOpen = drawerPath === pathname;
 
@@ -241,8 +228,8 @@ function NavGroup({ label, children }) {
         {label}
       </p>
 
-      {/* Rail state only (768–1023): labels are hidden, so the group becomes a
-          hairline and the sections still read as separate blocks. */}
+      {
+}
       <div aria-hidden="true" className="mx-1 mb-2 hidden h-px bg-border md:block lg:hidden" />
 
       {children}

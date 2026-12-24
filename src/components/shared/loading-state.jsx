@@ -7,15 +7,6 @@ import {
 } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
-/**
- * Content loading uses skeletons, never a spinner. The only spinner in the app
- * is the 16px one inside a submitting button.
- *
- *   covers → portrait cover grid (stories)
- *   rows   → stacked story rows (library, lists)
- *   stats  → editorial stat row
- *   prose  → form / editor page
- */
 export function LoadingState({ variant = "rows", count = 4, label = "Loading…", className }) {
   const content = () => {
     if (variant === "covers") {
