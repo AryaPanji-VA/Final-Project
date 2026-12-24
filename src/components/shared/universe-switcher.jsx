@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router";
 import { ChevronsUpDown, Plus } from "lucide-react";
 
-import { universeService } from "@/services/mock-api";
+import { universeService } from "@/services/api-client";
 import { cn, getInitials } from "@/lib/utils";
 import { Dropdown, DropdownItem, DropdownLabel, DropdownSeparator } from "@/components/ui/dropdown";
 

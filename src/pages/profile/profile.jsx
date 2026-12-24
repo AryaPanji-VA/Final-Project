@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import { Check, LoaderCircle, LogOut } from "lucide-react";
 
 import { useAuth } from "@/hooks/use-auth";
-import { storyService, universeService } from "@/services/mock-api";
+import { storyService, universeService } from "@/services/api-client";
 import { formatDate, getInitials, pluralize } from "@/lib/utils";
 import { PageHeader } from "@/components/shared/page-header";
 import { LoadingState } from "@/components/shared/loading-state";

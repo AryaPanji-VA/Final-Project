@@ -6,11 +6,10 @@ import { useAuth } from "@/hooks/use-auth";
 import {
   campaignService,
   loreService,
-  resetArchive,
   storyService,
   timelineService,
   universeService,
-} from "@/services/mock-api";
+} from "@/services/api-client";
 import { downloadJson, pluralize } from "@/lib/utils";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
@@ -98,7 +97,7 @@ export function SettingsPage() {
       <PageHeader
         overline="Account / Settings"
         title="Settings"
-        description="How the archive behaves in this browser. Nothing here is stored on a server."
+        description="Preferensi tampilan dan akunmu. Data cerita dan universe tersimpan di server."
       />
 
       <div className="max-w-[760px]">
@@ -150,26 +149,18 @@ export function SettingsPage() {
 
           <SettingRow
             title="Storage"
-            description="This build runs on mock services. Your stories, universes, entries and campaigns are saved in this browser only — not on a server."
+            description="Cerita, universe, entri dan kampanye tersimpan di database PostgreSQL di server, bukan di browser ini. Kamu bisa masuk dari perangkat lain dengan akun yang sama."
           >
-            <span className="label-box border-border-strong text-ink-faint">This browser</span>
+            <span className="label-box border-border-strong text-ink-faint">Server</span>
           </SettingRow>
 
           <SettingRow
             title="Reset archive"
-            description="Discard everything you have added in this browser and return to the seeded archive. Your account stays signed in."
+            description="Mengembalikan data contoh ke kondisi awal. Dijalankan dari server dengan perintah npm run seed, dan menghapus semua cerita yang sudah kamu buat."
           >
-            <Button
-              variant="destructive"
-              size="sm"
-              onClick={() => {
-                if (window.confirm("Discard every local change and restore the seed archive?")) {
-                  resetArchive();
-                }
-              }}
-            >
-              Reset to seed
-            </Button>
+            <span className="label-box border-border-strong text-ink-faint">
+              npm run seed
+            </span>
           </SettingRow>
         </section>
 

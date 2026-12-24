@@ -4,7 +4,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Bold, Italic, LoaderCircle, Plus, X } from "lucide-react";
 
-import { loreService, universeService } from "@/services/mock-api";
+import { loreService, universeService } from "@/services/api-client";
 import { CANON_STATUSES, LORE_CATEGORIES, MAX_TAGS, loreSchema } from "@/schemas/lore-schema";
 import { PageHeader } from "@/components/shared/page-header";
 import { LoadingState } from "@/components/shared/loading-state";

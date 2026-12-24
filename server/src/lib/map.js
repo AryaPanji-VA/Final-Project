@@ -66,6 +66,7 @@ export function mapStory(row, chapters = [], universe = null) {
 
   return {
     id: row.id,
+    serial: row.serial,
     title: row.title,
     slug: row.slug,
     authorId: row.author_id,

@@ -243,8 +243,13 @@ export function StoryCover({ story, className, size = "md", children }) {
         </span>
 
         {!scale.hideMeta ? (
-          <span className={cn("font-ui text-[8px] tabular-nums uppercase tracking-[0.1em]", tone.meta)}>
-            {story.id?.replace("st-", "№").toUpperCase()}
+          <span
+            className={cn(
+              "font-ui text-[8px] tabular-nums uppercase tracking-[0.1em]",
+              tone.meta,
+            )}
+          >
+            {story.serial ? `№${story.serial}` : ""}
           </span>
         ) : null}
       </div>

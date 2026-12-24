@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { LoaderCircle, Plus, ScrollText, Swords, UserRound } from "lucide-react";
 import { z } from "zod";
 
-import { campaignService, universeService } from "@/services/mock-api";
+import { campaignService, universeService } from "@/services/api-client";
 import { cn, formatRelativeDate, pluralize } from "@/lib/utils";
 import { PageHeader } from "@/components/shared/page-header";
 import { LoadingState } from "@/components/shared/loading-state";

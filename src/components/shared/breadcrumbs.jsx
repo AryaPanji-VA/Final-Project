@@ -21,6 +21,11 @@ const LABELS = {
   new: "New",
 };
 
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+const MOCK_ID_PATTERN = /^[a-z]{2,5}-[a-z0-9]+$/;
+
 export function Breadcrumbs({ className }) {
   const { pathname } = useLocation();
 
@@ -31,7 +36,7 @@ export function Breadcrumbs({ className }) {
   for (const segment of segments) {
     path += `/${segment}`;
 
-    if (/^[a-z]{2,5}-[a-z0-9]+$/.test(segment)) continue;
+    if (UUID_PATTERN.test(segment) || MOCK_ID_PATTERN.test(segment)) continue;
 
     crumbs.push({ path, label: LABELS[segment] ?? segment.replace(/-/g, " ") });
   }

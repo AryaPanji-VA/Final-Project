@@ -8,7 +8,7 @@ import {
   storyService,
   timelineService,
   universeService,
-} from "@/services/mock-api";
+} from "@/services/api-client";
 import { useAuth } from "@/hooks/use-auth";
 import { formatRelativeDate, pluralize } from "@/lib/utils";
 import { PageHeader } from "@/components/shared/page-header";

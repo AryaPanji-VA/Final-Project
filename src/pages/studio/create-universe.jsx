@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { LoaderCircle } from "lucide-react";
 
 import { GENRES, VISIBILITIES, universeSchema } from "@/schemas/universe-schema";
-import { universeService } from "@/services/mock-api";
+import { universeService } from "@/services/api-client";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
 import { Input, Select, Textarea } from "@/components/ui/input";

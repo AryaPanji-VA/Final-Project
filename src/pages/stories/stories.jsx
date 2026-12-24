@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 
-import { storyService } from "@/services/mock-api";
+import { storyService } from "@/services/api-client";
 import { StoryCard } from "@/components/shared/story-card";
 import { EditorialHeader } from "@/components/shared/section-head";
 import { Toolbar, ToolbarSearch, ToolbarSelect, ToolbarGroup } from "@/components/shared/toolbar";

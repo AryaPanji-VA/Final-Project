@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 
-import { creatorService, storyService, universeService } from "@/services/mock-api";
+import { creatorService, storyService, universeService } from "@/services/api-client";
 import { StoryCard } from "@/components/shared/story-card";
 import { StoryCover } from "@/components/shared/story-cover";
 import { CreatorCard } from "@/components/shared/creator-card";

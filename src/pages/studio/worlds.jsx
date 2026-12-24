@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { BookMarked, Plus } from "lucide-react";
 
-import { universeService } from "@/services/mock-api";
+import { universeService } from "@/services/api-client";
 import { formatRelativeDate, pluralize } from "@/lib/utils";
 import { PageHeader } from "@/components/shared/page-header";
 import { Toolbar, ToolbarSearch, ToolbarSelect, ToolbarGroup } from "@/components/shared/toolbar";

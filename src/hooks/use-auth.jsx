@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
-import { getCurrentUser, getToken, logout as authLogout } from "@/services/mock-api";
+import { getCurrentUser, getToken, logout as authLogout } from "@/services/api-client";
 
 const AuthContext = createContext(null);
 const USER_KEY = "lorekeeper_user";

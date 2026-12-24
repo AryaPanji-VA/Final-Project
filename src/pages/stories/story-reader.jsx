@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, List } from "lucide-react";
 
-import { chapterService, libraryService, storyService } from "@/services/mock-api";
+import { chapterService, libraryService, storyService } from "@/services/api-client";
 import { cn } from "@/lib/utils";
 import { LoadingState } from "@/components/shared/loading-state";
 import { ErrorState } from "@/components/shared/error-state";

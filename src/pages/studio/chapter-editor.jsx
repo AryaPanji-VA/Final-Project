@@ -11,7 +11,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-import { chapterService, storyService } from "@/services/mock-api";
+import { chapterService, storyService } from "@/services/api-client";
 import { clearDraft, readDraft, writeDraft } from "@/lib/draft-store";
 import { useAutosave } from "@/hooks/use-autosave";
 import { LoadingState } from "@/components/shared/loading-state";

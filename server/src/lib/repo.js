@@ -5,6 +5,8 @@ const STORY_COLUMNS = `
   s.id, s.title, s.slug, s.author_id, s.universe_id, s.genre, s.synopsis,
   s.status, s.tags, s.reads, s.likes, s.featured, s.tone,
   s.published_at, s.created_at, s.updated_at, s.opened_at,
+  row_number() OVER (ORDER BY s.published_at NULLS LAST, s.created_at)::text
+    AS serial,
   a.name       AS author_name,
   a.handle     AS author_handle,
   a.bio        AS author_bio,

@@ -11,6 +11,7 @@ import timelineRouter from "./routes/timeline.js";
 import creatorsRouter from "./routes/creators.js";
 import dashboardRouter from "./routes/dashboard.js";
 import libraryRouter from "./routes/library.js";
+import campaignsRouter from "./routes/campaigns.js";
 
 const app = express();
 
@@ -39,6 +40,7 @@ app.use("/api/timeline", timelineRouter);
 app.use("/api/creators", creatorsRouter);
 app.use("/api/dashboard", dashboardRouter);
 app.use("/api/library", libraryRouter);
+app.use("/api/campaigns", campaignsRouter);
 app.use("/api", apiRouter);
 
 app.use((req, res) => {

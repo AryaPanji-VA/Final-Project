@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { creatorService } from "@/services/mock-api";
+import { creatorService } from "@/services/api-client";
 import { CreatorCard } from "@/components/shared/creator-card";
 import { EditorialHeader } from "@/components/shared/section-head";
 import { LoadingState } from "@/components/shared/loading-state";

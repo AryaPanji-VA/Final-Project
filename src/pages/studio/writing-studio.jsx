@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { Feather, Plus } from "lucide-react";
 
-import { storyService } from "@/services/mock-api";
+import { storyService } from "@/services/api-client";
 import { formatRelativeDate } from "@/lib/utils";
 import { PageHeader } from "@/components/shared/page-header";
 import { LoadingState } from "@/components/shared/loading-state";

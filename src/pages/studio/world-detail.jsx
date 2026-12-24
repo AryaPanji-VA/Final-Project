@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { ArrowRight, BookOpen, Hourglass, Lock } from "lucide-react";
 
-import { loreService, timelineService, universeService } from "@/services/mock-api";
+import { loreService, timelineService, universeService } from "@/services/api-client";
 import { formatRelativeDate, getInitials, pluralize } from "@/lib/utils";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatRow, Stat } from "@/components/shared/stat-row";

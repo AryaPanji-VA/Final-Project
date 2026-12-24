@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { Bookmark, BookmarkX } from "lucide-react";
 
-import { libraryService } from "@/services/mock-api";
+import { libraryService } from "@/services/api-client";
 import { formatRelativeDate } from "@/lib/utils";
 import { PageHeader } from "@/components/shared/page-header";
 import { StoryRow } from "@/components/shared/story-card";

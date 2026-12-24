@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
 import { LayoutGrid, List, Plus } from "lucide-react";
 
-import { loreService, universeService } from "@/services/mock-api";
+import { loreService, universeService } from "@/services/api-client";
 import { formatRelativeDate, pluralize } from "@/lib/utils";
 import { PageHeader } from "@/components/shared/page-header";
 import {

@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LoaderCircle, Plus } from "lucide-react";
 
-import { timelineService, universeService } from "@/services/mock-api";
+import { timelineService, universeService } from "@/services/api-client";
 import { eventSchema } from "@/schemas/lore-schema";
 import { cn, pluralize } from "@/lib/utils";
 import { PageHeader } from "@/components/shared/page-header";

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { CornerDownLeft, Search, UserRound } from "lucide-react";
 
-import { creatorService, storyService } from "@/services/mock-api";
+import { creatorService, storyService } from "@/services/api-client";
 import { StoryCover } from "@/components/shared/story-cover";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { Feather, Swords, BookMarked } from "lucide-react";
 
-import { campaignService, storyService, universeService } from "@/services/mock-api";
+import { campaignService, storyService, universeService } from "@/services/api-client";
 import { formatRelativeDate } from "@/lib/utils";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatRow, Stat } from "@/components/shared/stat-row";

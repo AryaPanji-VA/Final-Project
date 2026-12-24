@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { LoaderCircle, Plus } from "lucide-react";
 import { z } from "zod";
 
-import { chapterService, storyService, universeService } from "@/services/mock-api";
+import { chapterService, storyService, universeService } from "@/services/api-client";
 import { formatRelativeDate } from "@/lib/utils";
 import { PageHeader } from "@/components/shared/page-header";
 import { LoadingState } from "@/components/shared/loading-state";

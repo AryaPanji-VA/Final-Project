@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { LoaderCircle } from "lucide-react";
 
 import { registerSchema } from "@/schemas/auth-schema";
-import { register as registerUser } from "@/services/mock-api";
+import { register as registerUser } from "@/services/api-client";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
