@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { Bookmark, BookmarkCheck, BookOpen, Heart, Play } from "lucide-react";
 
-import { libraryService, storyService } from "@/services/api-client";
+import { libraryService, storyService, getToken } from "@/services/api-client";
 import { cn, formatDate, formatRelativeDate } from "@/lib/utils";
 import { StoryCover } from "@/components/shared/story-cover";
 import { StoryCard } from "@/components/shared/story-card";
@@ -13,6 +13,8 @@ import { GenreTag, StatusBadge } from "@/components/ui/badge";
 
 export function StoryDetailPage() {
   const { slug } = useParams();
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const [story, setStory] = useState(null);
   const [moreByAuthor, setMoreByAuthor] = useState([]);
@@ -56,6 +58,12 @@ export function StoryDetailPage() {
 
   async function toggleBookmark() {
     if (!story) return;
+
+    if (!getToken()) {
+      navigate(`/login`, { state: { from: location.pathname } });
+      return;
+    }
+
     const next = await libraryService.toggleBookmark(story.id);
     setIsBookmarked(next);
   }

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
+import { X } from "lucide-react";
 
 import { storyService } from "@/services/api-client";
 import { StoryCard } from "@/components/shared/story-card";
@@ -19,6 +20,7 @@ const SORTS = [
 export function StoriesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const genreParam = searchParams.get("genre") ?? "all";
+  const tagParam = searchParams.get("tag") ?? "";
 
   const [stories, setStories] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -65,19 +67,26 @@ export function StoriesPage() {
           story.author?.name.toLowerCase().includes(term) ||
           story.tags.some((tag) => tag.includes(term));
 
-        return matchesTerm && (genreParam === "all" || story.genre === genreParam);
+        return matchesTerm && (genreParam === "all" || story.genre === genreParam) &&
+          (!tagParam || story.tags.includes(tagParam));
       })
       .sort((a, b) => {
         if (sort === "popular") return b.reads - a.reads;
         if (sort === "alpha") return a.title.localeCompare(b.title);
         return new Date(b.publishedAt) - new Date(a.publishedAt);
       });
-  }, [stories, query, genreParam, sort]);
+  }, [stories, query, genreParam, sort, tagParam]);
 
   function setGenre(value) {
     const next = new URLSearchParams(searchParams);
     if (value === "all") next.delete("genre");
     else next.set("genre", value);
+    setSearchParams(next, { replace: true });
+  }
+
+  function clearTag() {
+    const next = new URLSearchParams(searchParams);
+    next.delete("tag");
     setSearchParams(next, { replace: true });
   }
 
@@ -90,6 +99,22 @@ export function StoriesPage() {
       />
 
       <div className="py-8">
+        {tagParam ? (
+          <div className="mb-4 flex items-center gap-2">
+            <span className="font-ui text-[12px] text-ink-muted">
+              Difilter dengan tag
+            </span>
+            <button
+              type="button"
+              onClick={clearTag}
+              className="label-box inline-flex items-center gap-1.5 border-brass/60 text-brass transition-colors hover:border-crimson-bright hover:text-crimson-bright"
+            >
+              {tagParam}
+              <X className="size-3" aria-hidden="true" />
+            </button>
+          </div>
+        ) : null}
+
         <Toolbar>
           <ToolbarSearch value={query} onChange={setQuery} placeholder="Search the catalogue…" />
 

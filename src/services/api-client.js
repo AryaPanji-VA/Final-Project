@@ -359,11 +359,20 @@ export const libraryService = {
   },
 
   async isBookmarked(storyId) {
-    const data = await apiFetch("/library");
-    return data.bookmarks.some((story) => story.id === storyId);
+    if (!getToken()) return false;
+    try {
+      const data = await apiFetch("/library");
+      return data.bookmarks.some((story) => story.id === storyId);
+    } catch {
+      return false;
+    }
   },
 
   async toggleBookmark(storyId) {
+    if (!getToken()) {
+      throw new ApiError("Masuk dulu untuk menyimpan cerita", 401);
+    }
+
     const data = await apiFetch("/library");
     const has = data.bookmarks.some((story) => story.id === storyId);
 
@@ -385,8 +394,13 @@ export const libraryService = {
   },
 
   async isFollowing(creatorId) {
-    const data = await apiFetch("/library");
-    return data.following.some((creator) => creator.id === creatorId);
+    if (!getToken()) return false;
+    try {
+      const data = await apiFetch("/library");
+      return data.following.some((creator) => creator.id === creatorId);
+    } catch {
+      return false;
+    }
   },
 
   async toggleFollow(creatorId) {

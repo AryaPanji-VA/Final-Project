@@ -1,15 +1,18 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, List } from "lucide-react";
 
-import { chapterService, libraryService, storyService } from "@/services/api-client";
+import { chapterService, getToken, libraryService, storyService } from "@/services/api-client";
 import { cn } from "@/lib/utils";
+import { renderMarkdown } from "@/lib/markdown.jsx";
 import { LoadingState } from "@/components/shared/loading-state";
 import { ErrorState } from "@/components/shared/error-state";
 import { Button } from "@/components/ui/button";
 
 export function StoryReaderPage() {
   const { slug, chapterId } = useParams();
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const [story, setStory] = useState(null);
   const [chapter, setChapter] = useState(null);
@@ -88,6 +91,12 @@ export function StoryReaderPage() {
 
   async function toggleBookmark() {
     if (!story) return;
+
+    if (!getToken()) {
+      navigate("/login", { state: { from: location.pathname } });
+      return;
+    }
+
     const next = await libraryService.toggleBookmark(story.id);
     setIsBookmarked(next);
   }
@@ -161,12 +170,8 @@ export function StoryReaderPage() {
           </p>
         </header>
 
-        {
-}
         <div className="reading mt-10">
-          {chapter.content.split("\n\n").map((paragraph, position) => (
-            <p key={position}>{paragraph}</p>
-          ))}
+          {renderMarkdown(chapter.content)}
         </div>
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">

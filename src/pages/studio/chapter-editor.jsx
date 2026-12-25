@@ -215,6 +215,20 @@ export function ChapterEditorPage() {
   });
 
   useEffect(() => {
+    function onKeyDown(event) {
+      const isSave = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "s";
+
+      if (!isSave) return;
+
+      event.preventDefault();
+      handlers.current.save();
+    }
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  useEffect(() => {
     setChrome({
       title: story?.title ?? "",
 
