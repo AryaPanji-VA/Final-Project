@@ -4,17 +4,19 @@ import { BookMarked, Menu, Search, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/use-auth";
+import { useT } from "@/i18n/index.jsx";
 import { SearchDialog } from "@/components/shared/search-dialog";
 import { AccountMenu } from "@/components/shared/account-menu";
 
 const PUBLIC_LINKS = [
-  { to: "/", label: "Home", end: true },
-  { to: "/discover", label: "Discover" },
-  { to: "/stories", label: "Stories" },
-  { to: "/creators", label: "Creators" },
+  { to: "/", key: "nav.home", end: true },
+  { to: "/discover", key: "nav.discover" },
+  { to: "/stories", key: "nav.stories" },
+  { to: "/creators", key: "nav.creators" },
 ];
 
 export function PublicLayout({ children }) {
+  const t = useT();
   const { isAuthenticated } = useAuth();
   const { pathname } = useLocation();
 
@@ -72,7 +74,7 @@ export function PublicLayout({ children }) {
                 >
                   {({ isActive }) => (
                     <>
-                      {link.label}
+                      {t(link.key)}
                       <span
                         aria-hidden="true"
                         className={cn(
@@ -105,13 +107,13 @@ export function PublicLayout({ children }) {
                   to="/login"
                   className="flex h-9 items-center px-3 text-[13.5px] text-ink-muted transition-colors hover:text-ink"
                 >
-                  Sign in
+                  {t("nav.signIn")}
                 </Link>
                 <Link
                   to="/register"
                   className="flex h-9 items-center rounded-[3px] border border-ink px-4 text-[13.5px] font-medium text-ink transition-colors hover:bg-ink hover:text-paper"
                 >
-                  Join
+                  {t("nav.join")}
                 </Link>
               </div>
             )}
@@ -147,7 +149,7 @@ export function PublicLayout({ children }) {
                   )
                 }
               >
-                {link.label}
+                {t(link.key)}
               </NavLink>
             ))}
 
@@ -156,14 +158,14 @@ export function PublicLayout({ children }) {
                 to="/library"
                 className="flex h-11 items-center border-t border-border text-[14px] text-ink-muted"
               >
-                My Library
+                {t("nav.library")}
               </NavLink>
             ) : (
               <Link
                 to="/login"
                 className="flex h-11 items-center border-t border-border text-[14px] text-ink-muted"
               >
-                Sign in
+                {t("nav.signIn")}
               </Link>
             )}
           </nav>
@@ -192,7 +194,7 @@ export function PublicLayout({ children }) {
                 to={link.to}
                 className="overline flex min-h-11 items-center text-ink-faint transition-colors hover:text-ink sm:min-h-0"
               >
-                {link.label}
+                {t(link.key)}
               </Link>
             ))}
           </nav>

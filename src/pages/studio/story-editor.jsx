@@ -7,6 +7,7 @@ import { z } from "zod";
 
 import { chapterService, storyService, universeService } from "@/services/api-client";
 import { formatRelativeDate } from "@/lib/utils";
+import { GENRES } from "@/lib/genres.js";
 import { PageHeader } from "@/components/shared/page-header";
 import { LoadingState } from "@/components/shared/loading-state";
 import { ErrorState } from "@/components/shared/error-state";
@@ -15,16 +16,6 @@ import { Input, Select, Textarea } from "@/components/ui/input";
 import { Field } from "@/components/ui/field";
 import { StatusBadge } from "@/components/ui/badge";
 import { Overline } from "@/components/ui/card";
-
-const GENRES = [
-  "Literary Fantasy",
-  "Science Fiction",
-  "Urban Fantasy",
-  "Historical",
-  "Horror",
-  "Mythic",
-  "Other",
-];
 
 const storySchema = z.object({
   title: z.string().min(3, "Title must be at least 3 characters").max(90, "Title is too long"),

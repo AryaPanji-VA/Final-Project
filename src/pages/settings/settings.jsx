@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { Check, Download, LoaderCircle, Moon } from "lucide-react";
 
 import { useAuth } from "@/hooks/use-auth";
+import { useI18n } from "@/i18n/index.jsx";
 import {
   campaignService,
   loreService,
@@ -34,6 +35,7 @@ export function SettingsPage() {
   const { user } = useAuth();
 
   const [universeCount, setUniverseCount] = useState(0);
+  const { locale, setLocale, t } = useI18n();
   const [reduceMotion, setReduceMotion] = useState(
     () => localStorage.getItem(MOTION_KEY) === "true",
   );
@@ -103,6 +105,28 @@ export function SettingsPage() {
       <div className="max-w-[760px]">
         <section>
           <Overline className="mb-2">Reading &amp; motion</Overline>
+
+          <SettingRow
+            title={t("settings.language")}
+            description={t("settings.languageBody")}
+          >
+            <div className="flex flex-wrap gap-2">
+              <Button
+                variant={locale === "en" ? "quiet" : "outline"}
+                size="sm"
+                onClick={() => setLocale("en")}
+              >
+                English
+              </Button>
+              <Button
+                variant={locale === "id" ? "quiet" : "outline"}
+                size="sm"
+                onClick={() => setLocale("id")}
+              >
+                Bahasa Indonesia
+              </Button>
+            </div>
+          </SettingRow>
 
           <SettingRow
             title="Reduce motion"

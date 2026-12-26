@@ -1,15 +1,8 @@
 import { z } from "zod";
 
-export const GENRES = [
-  "High Fantasy",
-  "Low Fantasy",
-  "Sci-Fi",
-  "Urban Fantasy",
-  "Historical",
-  "Horror",
-  "Mythic",
-  "Other",
-];
+import { GENRES } from "@/lib/genres.js";
+
+export { GENRES };
 
 export const VISIBILITIES = [
   { value: "private", label: "Private — only you can read it" },

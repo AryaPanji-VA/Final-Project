@@ -22,31 +22,6 @@ function Card({ className, variant = "static", as: Comp = "div", ...props }) {
   return <Comp className={cn(cardVariants({ variant }), className)} {...props} />;
 }
 
-function CardHeader({ className, ...props }) {
-  return <div className={cn("flex flex-col gap-1.5 p-5", className)} {...props} />;
-}
-
-function CardTitle({ className, as: Comp = "h3", ...props }) {
-  return (
-    <Comp
-      className={cn("type-section text-[18px] text-ink", className)}
-      {...props}
-    />
-  );
-}
-
-function CardDescription({ className, ...props }) {
-  return <div className={cn("text-[13px] leading-relaxed text-ink-muted", className)} {...props} />;
-}
-
-function CardContent({ className, ...props }) {
-  return <div className={cn("p-5 pt-0", className)} {...props} />;
-}
-
-function CardFooter({ className, ...props }) {
-  return <div className={cn("flex items-center gap-3 p-5 pt-0", className)} {...props} />;
-}
-
 function Overline({ className, as: Comp = "p", ...props }) {
   return (
     <Comp
@@ -59,4 +34,4 @@ function Overline({ className, as: Comp = "p", ...props }) {
   );
 }
 
-export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent, Overline };
+export { Card, Overline };

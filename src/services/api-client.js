@@ -145,11 +145,6 @@ export const storyService = {
     return data.story;
   },
 
-  async featured() {
-    const stories = await this.listPublished();
-    return stories.find((story) => story.featured) ?? stories[0] ?? null;
-  },
-
   async create(values) {
     const data = await apiFetch("/stories", { method: "POST", body: values });
     return data.story;

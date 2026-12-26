@@ -187,14 +187,3 @@ export function ImmersiveLayout() {
     </div>
   );
 }
-
-export function ReaderBody({ children }) {
-  return (
-    <div
-      className="reading"
-      style={{ fontSize: `calc(clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem) * var(--reader-scale, 1))` }}
-    >
-      {children}
-    </div>
-  );
-}
